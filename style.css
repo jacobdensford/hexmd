@@ -1,8 +1,10 @@
 :root {
-    --hex-size: 300px;
+    --hex-size: 260px;
     --hex-text-color: white;
     --hex-map-background-color: black;
 }
+
+/* ====== Hex Map Layout ====== */
 
 .hex-map {
     display: flex;
@@ -10,7 +12,8 @@
     background: var(--hex-map-background-color);
     height: max-content;
     width: max-content;
-    padding: 2rem;
+    border: 4px solid black;
+    margin: auto;
 }
 
 .hex-map-column {
@@ -35,18 +38,22 @@
     width: var(--hex-size);
     aspect-ratio: 1/cos(30deg);
     clip-path: polygon(50% -50%,100% 50%,50% 150%,0 50%);
+}
+
+/* ====== Hex Interactions ====== */
+
+.hex {
     transition: filter 0.15s ease;
 }
 
-.hex:before {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: calc(var(--hex-size) / 2);
-    color: var(--hex-text-color);
+.hex:hover,
+.hex:focus {
+    z-index: 3;
+    filter: brightness(1.6);
+    outline: none;
 }
+
+/* ====== Hex Labels ====== */
 
 .hex-number {
     position: absolute;
@@ -56,27 +63,62 @@
     transform: translateX(-50%);
     font-size: calc(var(--hex-size) / 6);
     color: var(--hex-text-color);
+    text-shadow: calc(var(--hex-size) / -100) 0 var(--hex-map-background-color), calc(var(--hex-size) / 100) 0 var(--hex-map-background-color), 0 calc(var(--hex-size) / -100) var(--hex-map-background-color), 0 calc(var(--hex-size) / 100) var(--hex-map-background-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / 200) var(--hex-map-background-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / -200) var(--hex-map-background-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / 200) var(--hex-map-background-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / -200) var(--hex-map-background-color);
 }
+
+/* ====== Hex Terrain Backgrounds ====== */
 
 .plains {
     background: green;
+    background-image: url('/img/grasslands.png');
 }
 
-.plains:before {
-    content: "𖧧";
+.forest {
+    background: darkgreen;
+    background-image: url('/img/forest.png');
+}
+
+.mountains {
+    background: darkgray;
+    background-image: url('/img/mountains.png');
 }
 
 .water {
     background: darkblue;
 }
 
-.water:before {
-    content: "☵";
+/* ====== Hex Icons ====== */
+
+.hex:after {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: calc(var(--hex-size) / 2);
+    color: var(--hex-text-color);
+    background-size: calc(var(--hex-size) / 4);
+    width: calc(var(--hex-size) / 4);
+    height: calc(var(--hex-size) / 4);
+    content: "";
 }
 
-.hex:hover,
-.hex:focus {
-    z-index: 3;
-    filter: brightness(1.6);
-    outline: none;
+.dungeon:after {
+    background-image: url('/img/dungeon.png');
 }
+
+.settlement:after {
+    background-image: url('/img/settlement.png');
+}
+
+/* ====== Routes ====== */
+
+.route-nw:before {
+    background-image: url('/img/and-hills.png');
+}
+
+/* ====== Waterways ====== */
+
+/* ====== Other Hazards ====== */
+
+
