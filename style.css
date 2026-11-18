@@ -1,0 +1,83 @@
+:root {
+    --hex-size: 200px;
+    --hex-text-color: white;
+    --hex-map-background-color: black;
+}
+
+.hex-map {
+    display: flex;
+    flex-direction: row;
+    /* gap: calc(var(--hex-size) * 0.02); */
+    background: var(--hex-map-background-color);
+    height: max-content;
+    width: max-content;
+    padding: 2rem;
+}
+
+.hex-map-column {
+    display: flex;
+    flex-direction: column;
+    /* gap: calc(var(--hex-size) * 0.02); */
+}
+
+.hex-map-column:nth-child(even) {
+    margin-top: calc(var(--hex-size) * 0.43);
+    margin-left: calc(var(--hex-size) * -0.26);
+    margin-right: calc(var(--hex-size) * -0.26);
+}
+
+.hex-map-column:last-child {
+    margin-right: 0;
+}
+
+.hex {
+    text-decoration: none;
+    display: block;
+    position: relative;
+    width: var(--hex-size);
+    height: calc(var(--hex-size) * 0.86);
+}
+
+.hex-icon {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: calc(var(--hex-size) / 2);
+    color: var(--hex-text-color);
+}
+
+.hex-shape {
+    width: 100%;
+    height: 100%;
+    stroke: var(--hex-map-background-color);
+    stroke-linejoin: round;
+    stroke-width: 4;
+}
+
+.hex-number {
+    position: absolute;
+    z-index: 2;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: calc(var(--hex-size) / 6);
+    color: var(--hex-text-color);
+}
+
+.plains .hex-color {
+    fill: green;
+}
+
+.water .hex-color {
+    fill: blue;
+}
+
+.hex:hover .hex-shape {
+    stroke: red;
+}
+
+.hex:hover {
+    z-index: 3;
+}
