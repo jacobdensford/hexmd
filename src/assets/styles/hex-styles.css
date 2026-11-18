@@ -1,7 +1,21 @@
+/* Variables */
+
 :root {
     --hex-size: 260px;
     --hex-text-color: white;
     --hex-map-background-color: black;
+
+    --plains-color: green;
+    --plains-image: url('../images/plains.png');
+    --forest-color: darkgreen;
+    --forest-image: url('../images/forest.png');
+    --mountains-color: darkgrey;
+    --mountains-image: url('../images/mountains.png');
+    --water-color: darkblue;
+    --water-image: none;
+
+    --settlement-image: url('../images/settlement.png');
+    --dungeon-image: url('../images/dungeon.png');
 }
 
 /* ====== Hex Map Layout ====== */
@@ -69,22 +83,23 @@
 /* ====== Hex Terrain Backgrounds ====== */
 
 .plains {
-    background: green;
-    background-image: url('/img/grasslands.png');
+    background: var(--plains-color);
+    background-image: var(--plains-image);
 }
 
 .forest {
-    background: darkgreen;
-    background-image: url('/img/forest.png');
+    background: var(--forest-color);
+    background-image: var(--forest-image);
 }
 
 .mountains {
-    background: darkgray;
-    background-image: url('/img/mountains.png');
+    background: var(--mountains-color);
+    background-image: var(--mountains-image);
 }
 
 .water {
     background: darkblue;
+    background-image: var(--water-image);
 }
 
 /* ====== Hex Icons ====== */
@@ -104,11 +119,11 @@
 }
 
 .dungeon:after {
-    background-image: url('/img/dungeon.png');
+    background-image: var(--dungeon-image);
 }
 
 .settlement:after {
-    background-image: url('/img/settlement.png');
+    background-image: var(--settlement-image);
 }
 
 /* ====== Routes ====== */
