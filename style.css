@@ -1,5 +1,5 @@
 :root {
-    --hex-size: 200px;
+    --hex-size: 300px;
     --hex-text-color: white;
     --hex-map-background-color: black;
 }
@@ -7,7 +7,6 @@
 .hex-map {
     display: flex;
     flex-direction: row;
-    /* gap: calc(var(--hex-size) * 0.02); */
     background: var(--hex-map-background-color);
     height: max-content;
     width: max-content;
@@ -17,7 +16,6 @@
 .hex-map-column {
     display: flex;
     flex-direction: column;
-    /* gap: calc(var(--hex-size) * 0.02); */
 }
 
 .hex-map-column:nth-child(even) {
@@ -35,10 +33,12 @@
     display: block;
     position: relative;
     width: var(--hex-size);
-    height: calc(var(--hex-size) * 0.86);
+    aspect-ratio: 1/cos(30deg);
+    clip-path: polygon(50% -50%,100% 50%,50% 150%,0 50%);
+    transition: filter 0.15s ease;
 }
 
-.hex-icon {
+.hex:before {
     position: absolute;
     z-index: 1;
     top: 50%;
@@ -46,14 +46,6 @@
     transform: translate(-50%, -50%);
     font-size: calc(var(--hex-size) / 2);
     color: var(--hex-text-color);
-}
-
-.hex-shape {
-    width: 100%;
-    height: 100%;
-    stroke: var(--hex-map-background-color);
-    stroke-linejoin: round;
-    stroke-width: 4;
 }
 
 .hex-number {
@@ -66,18 +58,25 @@
     color: var(--hex-text-color);
 }
 
-.plains .hex-color {
-    fill: green;
+.plains {
+    background: green;
 }
 
-.water .hex-color {
-    fill: blue;
+.plains:before {
+    content: "𖧧";
 }
 
-.hex:hover .hex-shape {
-    stroke: red;
+.water {
+    background: darkblue;
 }
 
-.hex:hover {
+.water:before {
+    content: "☵";
+}
+
+.hex:hover,
+.hex:focus {
     z-index: 3;
+    filter: brightness(1.6);
+    outline: none;
 }
