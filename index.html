@@ -1,53 +1,74 @@
-<html>
+<!doctype html>
+<html lang="en">
     <head>
+        <meta charset="UTF-8" />
         <link rel="stylesheet" href="/src/assets/styles/hex-styles.css">
+        <script type="module" src="/src/scripts/hexmap.js"></script>
     </head>
     <body>
-        <div class="hex-map">
-            <div class="hex-map-column">
-                <a class="hex plains" href="/" aria-label="Hex 0101, Plains">
-                    <div class="hex-number">0101</div>
-                </a>
-                <a class="hex water" href="/">
-                    <div class="hex-number">0102</div>
-                </a>
-                <a class="hex water" href="/">
-                    <div class="hex-number">0103</div>
-                </a>
-            </div>
-            <div class="hex-map-column">
-                <a class="hex plains" href="/">
-                    <div class="hex-number">0201</div>
-                </a>
-                <a class="hex water" href="/">
-                    <div class="hex-number">0202</div>
-                </a>
-                <a class="hex water" href="/">
-                    <div class="hex-number">0203</div>
-                </a>
-            </div>
-            <div class="hex-map-column">
-                <a class="hex mountains" href="/">
-                    <div class="hex-number">0301</div>
-                </a>
-                <a class="hex plains settlement route-nw" href="/">
-                    <div class="hex-number">0302</div>
-                </a>
-                <a class="hex water" href="/">
-                    <div class="hex-number">0303</div>
-                </a>
-            </div>
-            <div class="hex-map-column">
-                <a class="hex mountains dungeon" href="/">
-                    <div class="hex-number">0401</div>
-                </a>
-                <a class="hex forest" href="/">
-                    <div class="hex-number">0402</div>
-                </a>
-                <a class="hex forest" href="/">
-                    <div class="hex-number">0403</div>
-                </a>
-            </div>
-        </div>
+        <header>
+            <h1 id="hexmap-title">hexmd</h1>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="/">Home</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+            <nav id="hexmap">
+                <!--<div class="hexmap-column">
+                    <a class="hex plains" href="/" aria-label="Hex 0101, Plains">
+                        <div class="hex-number">0101</div>
+                    </a>
+                    <a class="hex water" href="/">
+                        <div class="hex-number">0102</div>
+                    </a>
+                    <a class="hex water" href="/">
+                        <div class="hex-number">0103</div>
+                    </a>
+                </div>
+                <div class="hexmap-column">
+                    <a class="hex plains" href="/">
+                        <div class="hex-number">0201</div>
+                    </a>
+                    <a class="hex water" href="/">
+                        <div class="hex-number">0202</div>
+                    </a>
+                    <a class="hex water" href="/">
+                        <div class="hex-number">0203</div>
+                    </a>
+                </div>
+                <div class="hexmap-column">
+                    <a class="hex mountains" href="/">
+                        <div class="hex-number">0301</div>
+                    </a>
+                    <a class="hex plains" href="/">
+                        <div class="hex-number">0302</div>
+                        <div class="pois">
+                            <div class="poi settlement"></div>
+                        </div>
+                    </a>
+                    <a class="hex water" href="/">
+                        <div class="hex-number">0303</div>
+                    </a>
+                </div>
+                <div class="hexmap-column">
+                    <a class="hex mountains" href="/">
+                        <div class="hex-number">0401</div>
+                        <div class="pois">
+                            <div class="poi settlement"></div>
+                            <div class="poi dungeon"></div>
+                            <div class="poi dungeon"></div>
+                        </div>
+                    </a>
+                    <a class="hex forest" href="/">
+                        <div class="hex-number">0402</div>
+                    </a>
+                    <a class="hex forest" href="/">
+                        <div class="hex-number">0403</div>
+                    </a>
+                </div>-->
+            </nav>
     </body>
 </html>

@@ -1,0 +1,117 @@
+{
+    "name": "Test Hexmap 1",
+    "hexes": [
+        {
+            "number": "0101",
+            "name": "Northern Goob (if you don't mind too terribly much)",
+            "description": 
+                "The Plains of Goob are a relatively safe place.",
+            "terrain": "plains"
+        }, 
+        {
+            "number": "0102",
+            "name": "Goob",
+            "description": "",
+            "terrain": "plains",
+            "pois": [
+                {
+                    "name": "City of Goob",
+                    "description": "The City of Goob is a safe place.",
+                    "type": "settlement"
+                }
+            ]
+        }, {
+            "number": "0103",
+            "name": "",
+            "description": "",
+            "terrain": "water"
+        }, {
+            "number": "0201",
+            "name": "",
+            "description": "",
+            "terrain": "plains"
+        }, {
+            "number": "0202",
+            "name": "",
+            "description": "",
+            "terrain": "water"
+        }, {
+            "number": "0203",
+            "name": "",
+            "description": "",
+            "terrain": "water"
+        }, {
+            "number": "0301",
+            "name": "",
+            "description": "",
+            "terrain": "mountains"
+        }, {
+            "number": "0302",
+            "name": "",
+            "description": "",
+            "terrain": "plains",
+            "pois": [
+                {
+                    "name": "Lesser Goob",
+                    "description": "Lesser Goob is less safe but still safe.",
+                    "type": "settlement"
+                },
+                {
+                    "name": "Lesser Goob",
+                    "description": "Lesser Goob is less safe but still safe.",
+                    "type": "settlement"
+                },
+                {
+                    "name": "Lesser Goob",
+                    "description": "Lesser Goob is less safe but still safe.",
+                    "type": "settlement"
+                }
+            ]
+        }, {
+            "number": "0303",
+            "name": "",
+            "description": "",
+            "terrain": "water"
+        }, {
+            "number": "0401",
+            "name": "A PRetty Long name to test things with",
+            "description": "",
+            "terrain": "mountains",
+            "pois": [
+                 {
+                     "name": "Dungeon of Goob",
+                     "description": "A low level dungeon.",
+                     "type": "dungeon"
+                 }
+            ]
+        }, {
+            "number": "0402",
+            "name": "",
+            "description": "",
+            "terrain": "forest"
+        }, {
+            "number": "0403",
+            "name": "",
+            "description": "",
+            "terrain": "forest"
+        }, {
+            "number": "0501",
+            "name": "",
+            "description": "",
+            "terrain": "mountains"
+        }, {
+            "number": "0502",
+            "name": "",
+            "description": "",
+            "terrain": "forest"
+        }, {
+            "number": "0503",
+            "name": "",
+            "description": "",
+            "terrain": "forest"
+        }
+    ],
+    "routes": [],
+    "waterways": [],
+    "hazards": []
+}
