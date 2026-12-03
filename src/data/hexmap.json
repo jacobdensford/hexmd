@@ -2,14 +2,7 @@
     "name": "Test Hexmap 1",
     "hexes": [
         {
-            "number": "0101",
-            "name": "Northern Goob (if you don't mind too terribly much)",
-            "description": 
-                "The Plains of Goob are a relatively safe place.",
-            "terrain": "plains"
-        }, 
-        {
-            "number": "0102",
+            "number": [1,2],
             "name": "Goob",
             "description": "",
             "terrain": "plains",
@@ -21,32 +14,32 @@
                 }
             ]
         }, {
-            "number": "0103",
+            "number": [1,3],
             "name": "",
             "description": "",
             "terrain": "water"
         }, {
-            "number": "0201",
+            "number": [2,1],
             "name": "",
             "description": "",
             "terrain": "plains"
         }, {
-            "number": "0202",
+            "number": [2,2],
             "name": "",
             "description": "",
             "terrain": "water"
         }, {
-            "number": "0203",
+            "number": [2,3],
             "name": "",
             "description": "",
             "terrain": "water"
         }, {
-            "number": "0301",
+            "number": [3,1],
             "name": "",
             "description": "",
             "terrain": "mountains"
         }, {
-            "number": "0302",
+            "number": [3,2],
             "name": "",
             "description": "",
             "terrain": "plains",
@@ -68,12 +61,12 @@
                 }
             ]
         }, {
-            "number": "0303",
+            "number": [3,3],
             "name": "",
             "description": "",
             "terrain": "water"
         }, {
-            "number": "0401",
+            "number": [4,1],
             "name": "A PRetty Long name to test things with",
             "description": "",
             "terrain": "mountains",
@@ -85,30 +78,15 @@
                  }
             ]
         }, {
-            "number": "0402",
+            "number": [4,3],
             "name": "",
             "description": "",
             "terrain": "forest"
         }, {
-            "number": "0403",
-            "name": "",
-            "description": "",
-            "terrain": "forest"
-        }, {
-            "number": "0501",
+            "number": [5,1],
             "name": "",
             "description": "",
             "terrain": "mountains"
-        }, {
-            "number": "0502",
-            "name": "",
-            "description": "",
-            "terrain": "forest"
-        }, {
-            "number": "0503",
-            "name": "",
-            "description": "",
-            "terrain": "forest"
         }
     ],
     "routes": [],

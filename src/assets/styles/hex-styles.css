@@ -91,6 +91,10 @@
     font-size: calc(var(--hex-size) / 12);
 }
 
+.void .hex-label {
+    display: none;
+}
+
 /* ====== Hex Terrain Backgrounds ====== */
 
 .plains {
@@ -111,6 +115,10 @@
 .water {
     background: darkblue;
     background-image: var(--water-image);
+}
+
+.void {
+    background-color: var(--hexmap-background-color);
 }
 
 /* ====== Hex Icons ====== */

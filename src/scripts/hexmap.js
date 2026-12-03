@@ -4,20 +4,23 @@ function hexmapHtml(hexmapObj) {
     const { name, hexes, routes, waterways, hazards } = hexmapObj;
     const hexmap = document.createElement("nav");
     hexmap.id = "hexmap";
-    let currentColumn = hexColumn(hexes[0]);
+    let currentColumn = hexes[0].number[0];
     let currentColumnHexes = [];
+    let allColumns = [];
     for (const hex of hexes) {
-        if (currentColumn !== hexColumn(hex)) {
-            const column = hexColumnHtml(currentColumnHexes);
-            hexmap.append(column);
-            currentColumn = hexColumn(hex);
+        if (currentColumn !== hex.number[0]) {
+            allColumns.push(currentColumnHexes);
+            currentColumn = hex.number[0];
             currentColumnHexes = [hex];
         } else {
             currentColumnHexes.push(hex);
         }
     }
-    const column = hexColumnHtml(currentColumnHexes);
-    hexmap.append(column);
+    allColumns.push(currentColumnHexes);
+    const balancedColumns = balanceHexColumns(allColumns);
+    for (const column of balancedColumns) {
+        hexmap.append(hexColumnHtml(column));
+    }
     return hexmap;
 }
 
@@ -30,15 +33,41 @@ function hexColumnHtml(hexesArr) {
     return column;
 }
 
+function balanceHexColumns(hexColumnsArrs) {
+    const longestColumnLength = hexColumnsArrs.reduce(
+        (longest, current) => current.length > longest.length ? current : longest
+    ).length;
+    for (const column of hexColumnsArrs) {
+        for (let i = 1; i <= longestColumnLength; i++) {
+            if (column[i - 1] && i < column[i - 1].number[1]) {
+                const newHex = {
+                    number: [column[i-1].number[0],i],
+                    name: "void",
+                    terrain: "void",
+                };
+                column.splice(i-1, 0 , newHex)
+            } else if (!column[i-1]) {
+                const newHex = {
+                    number: [column[0].number[0],i],
+                    name: "void",
+                    terrain: "void",
+                }
+                column.splice(i-1, 0 , newHex)
+            }
+        }
+    }
+    return hexColumnsArrs;
+}
+
 function hexHtml(hexObj) {
     const hex = document.createElement("a");
     hex.id = `hex-${hexObj.number}`;
     hex.classList.add("hex", hexObj.terrain);
     const hexLabel = document.createElement("div");
     hexLabel.classList.add("hex-label");
-    if (hexObj.name) {
-        hexLabel.innerText = hexObj.name;
-        hexLabel.classList.add("hex-name");
+    if (hexObj.name && hexObj.name !== "void") {
+            hexLabel.innerText = hexObj.name;
+            hexLabel.classList.add("hex-name");
     } else {
         hexLabel.innerText = hexObj.number;
     }
@@ -63,14 +92,6 @@ function poiHtml(poiObj) {
     const poi = document.createElement("div");
     poi.classList.add("poi", poiObj.type);
     return poi;
-}
-
-function hexColumn(hexObj) {
-    return +hexObj.number.slice(0, 2);
-}
-
-function hexRow(hexObj) {
-    return +hexObj.number.slice(2, 4);
 }
 
 /*
