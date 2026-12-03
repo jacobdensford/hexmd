@@ -34,9 +34,14 @@ function hexColumnHtml(hexesArr) {
 }
 
 function balanceHexColumns(hexColumnsArrs) {
-    const longestColumnLength = hexColumnsArrs.reduce(
-        (longest, current) => current.length > longest.length ? current : longest
-    ).length;
+    //const longestColumnLength = hexColumnsArrs.reduce(
+    //    (longest, current) => current.length > longest.length ? current : longest
+    //).length;
+    const longestColumn = hexColumnsArrs.reduce(
+        (largest, current) =>
+            current[current.length - 1].number[1] > largest[largest.length - 1].number[1] ? current : largest
+    );
+    const longestColumnLength = longestColumn[longestColumn.length - 1].number[1];
     for (const column of hexColumnsArrs) {
         for (let i = 1; i <= longestColumnLength; i++) {
             if (column[i - 1] && i < column[i - 1].number[1]) {

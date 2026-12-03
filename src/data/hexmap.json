@@ -87,6 +87,11 @@
             "name": "",
             "description": "",
             "terrain": "mountains"
+        }, {
+            "number": [6,9],
+            "name": "",
+            "description": "",
+            "terrain": "mountains"
         }
     ],
     "routes": [],
