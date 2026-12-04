@@ -2,11 +2,13 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>hexmd</title>
         <link rel="stylesheet" href="/src/assets/styles/hex-styles.css">
         <script type="module" src="/src/scripts/engine.js"></script>
     </head>
     <body>
-        <header id="site-header">
+        <!--<header id="site-header">
             <h1 id="site-title">hexmd</h1>
             <nav>
                 <ul>
@@ -18,19 +20,35 @@
                     </li>
                 </ul>
             </nav>
-        </header>
-        <header id="hexmap-header">
-            <h1 id="hexmap-title"></h1>
-            <p id="hexmap-description">
-            </p>
-        </header>
-        <nav id="hexmap-map">
-        </nav>
-        <div id="hexmap-scale">
-            <p>1 hex = <span id="hexmap-scale-detail"></span></p>
-        </div>
+        </header>-->
+        <main>
+            <header id="hexmap-header">
+                <div id="menu">
+                    <div id="menu-button">
+                        <svg width="1em" height="1em" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" id="svgrepo-532195">
+<path d="M4 6H20M4 12H20M4 18H20" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+                    </div>
+                    <div id="menu-contents">
+                    </div>
+                </div>
+                <h1 id="hexmap-title"></h1>
+                <p id="hexmap-description"></p>
+                <nav id="hexmap-map"></nav>
+                <div id="hexmap-scale">
+                    <p>1 hex = <span id="hexmap-scale-detail"></span></p>
+                </div>
+            </header>
+            <section id="hexes-info">
+                <section class="hex-info">
+                    <h2>Hopesend</h2>
+                    <p>Words about Hopesend</p>
+                </section>
+            </section>
+        </main>
         <footer>
-            <img src="/src/assets/images/human-made.jpg">
+            <a href="https://illuminatedsnail.com"><img src="/src/assets/images/snail-with-text.svg" height="100px" width="auto"></a>
+            <a href="https://hinokodo.itch.io/human-made"><img src="/src/assets/images/human-made.svg" height="40px" with="auto"></a>
         </footer>
     </body>
 </html>

@@ -1,9 +1,16 @@
 /* Variables */
 
 :root {
-    --hex-size: 10vw;
+    --header-background-color: black;
+    --header-text-color: white;
+
+    --background-color: #ffffffcc;
+    --text-color: black;
+
+    --hex-size: min(10vw, 160px);
     --hex-text-color: white;
-    --hexmap-background-color: black;
+    --hex-text-outline-color: black;
+    --hexmap-background-color: darkblue;
     --hexmap-background-image: url('../images/ocean.jpg');
 
     --plains-color: green;
@@ -48,23 +55,15 @@ body {
     justify-content: flex-start;
     align-items: center;
     min-height: 100vh;
+    background-color: var(--hexmap-background-color);
+    background-image: var(--hexmap-background-image);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
-#hexmap-header {
-    text-align: center;
-}
-
-#hexmap-description {
-    font-style: italic;
-}
-
-#hexmap-scale {
-    align-self: flex-start;
-}
-
-#hexmap-scale p {
-    text-align: left;
-    margin: 0 1rem;
+main {
+    width: 100%;
 }
 
 /* ====== Header ====== */
@@ -74,10 +73,11 @@ body {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background: var(--hexmap-background-color);
-    color: var(--hex-text-color);
+    background: var(--header-background-color);
+    color: var(--header-text-color);
     padding: 0 1rem;
     width: 100%;
+    padding: 1rem;
 }
 
 #site-header ul {
@@ -91,6 +91,7 @@ body {
 
 #site-header h1 {
     font-size: 1em;
+    margin: 0;
 }
 
 #site-header a {
@@ -104,28 +105,68 @@ footer {
     margin-top: auto;
     display: flex;
     flex-direction: row;
+    gap: 2rem;
     justify-content: center;
     align-items: center;
-    background: var(--hexmap-background-color);
+    /*background-color: var(--hexmap-background-color);
+    background-image: var(--hexmap-background-image);
+    background-size: cover;*/
     width: 100%;
     padding: 1rem;
 }
 
+footer img {
+    filter: invert(100%);
+}
+
 /* ====== Menu ====== */
 
-.menu-button {
+#menu {
     cursor: pointer;
+    position: fixed;
+}
+
+#menu-button {
+    cursor: pointer;
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 1rem;
+}
+
+#menu-contents {
+    display: none;
 }
 
 /* ====== Hexmap Map Layout ====== */
+
+#hexmap-header {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    /*background-color: var(--hexmpa-background-color);
+    background-image: var(--hexmap-background-image);
+    background-size: cover;*/
+    color: var(--hex-text-color);
+    text-shadow: calc(var(--hex-size) / -100) 0 var(--hex-text-outline-color), calc(var(--hex-size) / 100) 0 var(--hex-text-outline-color), 0 calc(var(--hex-size) / -100) var(--hex-text-outline-color), 0 calc(var(--hex-size) / 100) var(--hex-text-outline-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / 200) var(--hex-text-outline-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / -200) var(--hex-text-outline-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / 200) var(--hex-text-outline-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / -200) var(--hex-text-outline-color);
+}
+
+#hexmap-description {
+    font-style: italic;
+}
+
+#hexmap-scale p {
+    text-align: center;
+}
 
 #hexmap-map {
     margin: 1rem;
     display: flex;
     flex-direction: row;
-    background-color: var(--hexmap-background-color);
+    justify-content: center;
+    /*background-color: var(--hexmap-background-color);
     background-image: var(--hexmap-background-image);
-    background-size: cover;
+    background-size: cover;*/
     /* height: max-content;*/
     /* width: fit-content;*/
     /*max-width: calc(100vw - 2rem);*/
@@ -159,10 +200,6 @@ footer {
 
 /* ====== Hex Interactions ====== */
 
-.hex {
-    transition: filter 0.15s ease;
-}
-
 .hex:hover,
 .hex:focus {
     z-index: 3;
@@ -181,7 +218,6 @@ footer {
     transform: translateX(-50%);
     font-size: calc(var(--hex-size) / 6);
     color: var(--hex-text-color);
-    text-shadow: calc(var(--hex-size) / -100) 0 var(--hexmap-background-color), calc(var(--hex-size) / 100) 0 var(--hexmap-background-color), 0 calc(var(--hex-size) / -100) var(--hexmap-background-color), 0 calc(var(--hex-size) / 100) var(--hexmap-background-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / 200) var(--hexmap-background-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / -200) var(--hexmap-background-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / 200) var(--hexmap-background-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / -200) var(--hexmap-background-color);
 }
 
 .hex-name {
@@ -303,4 +339,50 @@ footer {
 
 /* ====== Other Hazards ====== */
 
+/* ====== Hex Contents ====== */
 
+#hexes-info {
+    margin: 4rem auto;
+    padding: 0.4rem 1rem;
+    max-width: calc(100%);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.hex-info {
+    margin: 1rem auto;
+    max-width: 80ch;
+    border-top: 2px solid var(--text-color);
+}
+
+.hex-info:last-child {
+    border-bottom: 2px solid var(--text-color);
+}
+
+.hex-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hex-description {
+    font-style: italic;
+}
+
+.hex-contents {
+    list-style: none;
+    padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .hex {
+        transition: filter 0.15s ease;
+    }
+
+}

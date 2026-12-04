@@ -1,7 +1,7 @@
 {
-    "name": "The Fallen Marsh",
+    "name": "Echoes of Iron in the Fallen Marsh",
     "description": "An Into the Odd Hexcrawl",
-    "scale": "1/4 day",
+    "scale": "1/4 day's travel",
     "details": [
 
     ],
@@ -9,8 +9,11 @@
         {
             "number": [1,3],
             "name": "The Iron Coral",
-            "description": "",
+            "description": "A ruddy coral juts from the choppy sea.",
             "terrain": "coral",
+            "contents": [
+                "The Iron Coral is a jagged, metallic form growing out of the sparkling ocean. Cavernous holes beckon from its sponge-like shell."
+            ],
             "pois": [
                 {
                     "name": "The Iron Coral",
@@ -146,8 +149,11 @@
         }, {
             "number": [9,1],
             "name": "Hopesend",
-            "description": "",
+            "description": "Windswept sea town.",
             "terrain": "city",
+            "contents": [
+                "Hopesend is the last port of the north, from which those desperate or foolhardy enough to think adventuring is a legitimate line of work strike out into the Fallen Marsh."
+            ],
             "pois": [
                 {
                     "name": "Hopesend",
