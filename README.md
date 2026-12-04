@@ -8,6 +8,7 @@ Hexes were built "the old way" for browser compatibility, following the guide
 
 - [Text Mapper](https://src.alexschroeder.ch/text-mapper.git/) (and its fork [obsidian-text-mapper](https://github.com/modality/obsidian-text-mapper))
 - [The Kraal](https://save.vs.totalpartykill.ca/grab-bag/kraal/) (and other hex maps from Save vs Total Party Kill's [Grab Bag](https://save.vs.totalpartykill.ca/grab-bag/)
+- [Middle-Earth Hexcrawl Project](https://sites.google.com/view/middle-earth-hexcrawl-project/maps/the-shire)
 - [Just the Games](https://games.puzzledungeon.com/)
 - [Responsive Hexagon Grid Using Modern CSS](https://css-tricks.com/responsive-hexagon-grid-using-modern-css/)
 - [responsive-grid-of-hexagons](https://github.com/web-tiki/responsive-grid-of-hexagons)
@@ -22,3 +23,5 @@ Hexes were built "the old way" for browser compatibility, following the guide
 - Landscape, Louis Patru. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-4165?utm_source=credit&utm_medium=referral)
 - A Brook in the Forest, Gustave Courbet. The Met, via [Arkivism](https://arkivism.com/work/met-436010?utm_source=credit&utm_medium=referral)
 - The Reichenbach Falls with the Wetterhorn, Jakob Christoph Miville. Kunstmuseum Basel, via [Arkivism](https://arkivism.com/work/kmb-230?utm_source=credit&utm_medium=referral)
+- Shells and Marine Plants, Henricus Franciscus Wiertz. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-2202?utm_source=credit&utm_medium=referral)
+- The Allegory of Good and Bad Government, Ambrogio Lorenzetti. Wikimedia Commons, via [Arkivism](https://arkivism.com/work/masterworks-q2401235?utm_source=credit&utm_medium=referral)

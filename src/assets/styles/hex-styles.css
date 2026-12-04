@@ -14,10 +14,17 @@
     --mountains-image: url('../images/mountains.jpg');
     --water-color: darkblue;
     --water-image: none;
+    --marsh-color: lightgreen;
     --marsh-image: url('../images/marsh.jpg');
     --beach-image: url('../images/beach.jpg');
+    --beach-color: tan;
     --ocean-image: url('../images/ocean.jpg');
+    --grassland-color: green;
     --grassland-image: url('../images/grassland.jpg');
+    --city-color: brown;
+    --city-image: url('../images/city.jpg');
+    --coral-color: coral;
+    --coral-image: url('../images/coral.jpg');
 
     --settlement-image: url('../images/settlement.png');
     --dungeon-image: url('../images/dungeon.png');
@@ -43,9 +50,26 @@ body {
     min-height: 100vh;
 }
 
+#hexmap-header {
+    text-align: center;
+}
+
+#hexmap-description {
+    font-style: italic;
+}
+
+#hexmap-scale {
+    align-self: flex-start;
+}
+
+#hexmap-scale p {
+    text-align: left;
+    margin: 0 1rem;
+}
+
 /* ====== Header ====== */
 
-header {
+#site-header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -56,10 +80,22 @@ header {
     width: 100%;
 }
 
-header ul {
+#site-header ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+#site-header h1 {
+    font-size: 1em;
+}
+
+#site-header a {
+    color: inherit;
+    text-decoration: none;
 }
 
 /* ====== Footer ====== */
@@ -75,9 +111,15 @@ footer {
     padding: 1rem;
 }
 
-/* ====== Hex Map Layout ====== */
+/* ====== Menu ====== */
 
-#hexmap {
+.menu-button {
+    cursor: pointer;
+}
+
+/* ====== Hexmap Map Layout ====== */
+
+#hexmap-map {
     margin: 1rem;
     display: flex;
     flex-direction: row;
@@ -173,33 +215,48 @@ footer {
 }
 
 .water {
-    background-color: darkblue;
+    background-color: var(--water-color);
     background-image: var(--water-image);
 }
 
 .void {
     background-color: none;
-    background: none;
+    background-image: none;
 }
 
 .none {
     background-color: #ffffff33;
+    background-image: none;
 }
 
 .marsh {
+    background-color: var(--marsh-color);
     background-image: var(--marsh-image);
 }
 
 .beach {
+    background-color: var(--beach-color);
     background-image: var(--beach-image);
 }
 
 .ocean {
+    background-color: var(--ocean-color);
     background-image: var(--ocean-image);
 }
 
 .grassland {
+    background-color: var(--grassland-color);
     background-image: var(--grassland-image);
+}
+
+.city {
+    background-color: var(--city-color);
+    background-image: var(--city-image);
+}
+
+.coral {
+    background-color: var(--coral-color);
+    background-image: var(--coral-image);
 }
 
 /* ====== Hex Icons ====== */

@@ -3,22 +3,32 @@
     <head>
         <meta charset="UTF-8" />
         <link rel="stylesheet" href="/src/assets/styles/hex-styles.css">
-        <script type="module" src="/src/scripts/hexmap.js"></script>
+        <script type="module" src="/src/scripts/engine.js"></script>
     </head>
     <body>
-        <header>
+        <header id="site-header">
             <h1 id="site-title">hexmd</h1>
             <nav>
                 <ul>
                     <li>
                         <a href="/">Home</a>
                     </li>
+                    <li>
+                        <div class="menu-button">Menu</div>
+                    </li>
                 </ul>
             </nav>
         </header>
-        <h1 id="hexmap-title"></h1>
-        <nav id="hexmap">
+        <header id="hexmap-header">
+            <h1 id="hexmap-title"></h1>
+            <p id="hexmap-description">
+            </p>
+        </header>
+        <nav id="hexmap-map">
         </nav>
+        <div id="hexmap-scale">
+            <p>1 hex = <span id="hexmap-scale-detail"></span></p>
+        </div>
         <footer>
             <img src="/src/assets/images/human-made.jpg">
         </footer>

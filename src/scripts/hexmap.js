@@ -1,13 +1,25 @@
-import hexmapJson from '../data/hexmap.json' with {type: 'json'};
+export default function hexmapHtml(hexmapObj) {
+    const { name, description, hexes, routes, waterways, hazards } = hexmapObj;
+    const hexmapMap = document.getElementById("hexmap-map");
+    const newHexmapMap = hexmapMapHtml(hexes);
+    hexmapMap.parentNode.replaceChild(newHexmapMap, hexmapMap);
+    const longest = hexmapSize(hexes);
+    const r = document.querySelector(':root');
+    r.style.setProperty('--hex-size', `${124 / longest[0]}vw`);
+    const hexmapTitle = document.getElementById("hexmap-title");
+    hexmapTitle.innerText = name;
+    const hexmapDescription = document.getElementById("hexmap-description");
+    hexmapDescription.innerText = description;
+    return;
+}
 
-function hexmapHtml(hexmapObj) {
-    const { name, hexes, routes, waterways, hazards } = hexmapObj;
+function hexmapMapHtml(hexesArr) {
     const hexmap = document.createElement("nav");
-    hexmap.id = "hexmap";
-    let currentColumn = hexes[0].number[0];
+    hexmap.id = "hexmap-map";
+    let currentColumn = hexesArr[0].number[0];
     let currentColumnHexes = [];
     let allColumns = [];
-    for (const hex of hexes) {
+    for (const hex of hexesArr) {
         if (currentColumn !== hex.number[0]) {
             allColumns.push(currentColumnHexes);
             currentColumn = hex.number[0];
@@ -24,10 +36,10 @@ function hexmapHtml(hexmapObj) {
     return hexmap;
 }
 
-function hexmapSize(hexmapObj) {
+function hexmapSize(hexesArr) {
     let longestColumn = 0;
     let longestRow = 0;
-    for (const hex of hexmapObj.hexes) {
+    for (const hex of hexesArr) {
         if (hex.number) {
             if (hex.number[0] > longestColumn) {
                 longestColumn = hex.number[0];
@@ -86,8 +98,10 @@ function hexHtml(hexObj) {
     if (hexObj.name && hexObj.name !== "void") {
             hexLabel.innerText = hexObj.name;
             hexLabel.classList.add("hex-name");
-    } else {
+            hex.href = "";
+    } else if (hexObj.number && hexObj.name !== "void") {
         hexLabel.innerText = hexObj.number;
+        hex.href = "";
     }
     hex.appendChild(hexLabel);
     if (hexObj.pois) {
@@ -111,15 +125,4 @@ function poiHtml(poiObj) {
     poi.classList.add("poi", poiObj.type);
     return poi;
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-    const hexmap = document.getElementById("hexmap");
-    const newHexmap = hexmapHtml(hexmapJson);
-    hexmap.parentNode.replaceChild(newHexmap, hexmap);
-    const longest = hexmapSize(hexmapJson);
-    const r = document.querySelector(':root');
-    r.style.setProperty('--hex-size', `${124 / longest[0]}vw`);
-    const hexmapTitle = document.getElementById("hexmap-title");
-    hexmapTitle.innerText = hexmapJson.name;
-});
 
