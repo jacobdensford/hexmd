@@ -1,18 +1,23 @@
 /* Variables */
 
 :root {
-    --hex-size: clamp(100px, 20vw, 260px);
+    --hex-size: 10vw;
     --hex-text-color: white;
     --hexmap-background-color: black;
+    --hexmap-background-image: url('../images/ocean.jpg');
 
     --plains-color: green;
     --plains-image: url('../images/plains.png');
     --forest-color: darkgreen;
-    --forest-image: url('../images/forest.png');
+    --forest-image: url('../images/forest.jpg');
     --mountains-color: darkgrey;
-    --mountains-image: url('../images/mountains.png');
+    --mountains-image: url('../images/mountains.jpg');
     --water-color: darkblue;
     --water-image: none;
+    --marsh-image: url('../images/marsh.jpg');
+    --beach-image: url('../images/beach.jpg');
+    --ocean-image: url('../images/ocean.jpg');
+    --grassland-image: url('../images/grassland.jpg');
 
     --settlement-image: url('../images/settlement.png');
     --dungeon-image: url('../images/dungeon.png');
@@ -76,11 +81,14 @@ footer {
     margin: 1rem;
     display: flex;
     flex-direction: row;
-    background: var(--hexmap-background-color);
-    height: max-content;
-    width: fit-content;
-    max-width: calc(100vw - 2rem);
-    border: 4px solid black;
+    background-color: var(--hexmap-background-color);
+    background-image: var(--hexmap-background-image);
+    background-size: cover;
+    /* height: max-content;*/
+    /* width: fit-content;*/
+    /*max-width: calc(100vw - 2rem);*/
+    /*border: 4px solid black;*/
+    padding: calc(var(--hex-size) * 0.1);
 }
 
 .hexmap-column {
@@ -125,7 +133,7 @@ footer {
 .hex-label {
     text-align: center;
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     top: 2%;
     left: 50%;
     transform: translateX(-50%);
@@ -135,7 +143,8 @@ footer {
 }
 
 .hex-name {
-    font-size: calc(var(--hex-size) / 12);
+    font-size: calc(var(--hex-size) / 8);
+    hyphens: auto;
 }
 
 .void .hex-label {
@@ -144,28 +153,53 @@ footer {
 
 /* ====== Hex Terrain Backgrounds ====== */
 
+.hex {
+    background-size: cover;
+}
+
 .plains {
-    background: var(--plains-color);
+    background-color: var(--plains-color);
     background-image: var(--plains-image);
 }
 
 .forest {
-    background: var(--forest-color);
+    background-color: var(--forest-color);
     background-image: var(--forest-image);
 }
 
 .mountains {
-    background: var(--mountains-color);
+    background-color: var(--mountains-color);
     background-image: var(--mountains-image);
 }
 
 .water {
-    background: darkblue;
+    background-color: darkblue;
     background-image: var(--water-image);
 }
 
 .void {
-    background-color: var(--hexmap-background-color);
+    background-color: none;
+    background: none;
+}
+
+.none {
+    background-color: #ffffff33;
+}
+
+.marsh {
+    background-image: var(--marsh-image);
+}
+
+.beach {
+    background-image: var(--beach-image);
+}
+
+.ocean {
+    background-image: var(--ocean-image);
+}
+
+.grassland {
+    background-image: var(--grassland-image);
 }
 
 /* ====== Hex Icons ====== */

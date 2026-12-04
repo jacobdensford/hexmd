@@ -12,3 +12,13 @@ Hexes were built "the old way" for browser compatibility, following the guide
 - [Responsive Hexagon Grid Using Modern CSS](https://css-tricks.com/responsive-hexagon-grid-using-modern-css/)
 - [responsive-grid-of-hexagons](https://github.com/web-tiki/responsive-grid-of-hexagons)
 - [Hexmap Library](https://open-innovations.github.io/oi.hexmap.js/)
+
+## Images
+
+- The Marsh, Anton Mauve. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-2523?utm_source=credit&utm_medium=referral)
+- Tavenraat Caught a Poacher, Johannes Tavenraat. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-4962?utm_source=credit&utm_medium=referral)
+- An October Day, Frank K. M. Rehn. Cleveland Museum of Art, via [Arkivism](https://arkivism.com/work/cma-106958?utm_source=credit&utm_medium=referral)
+- YOSE 4727: "Night at Valley View" Oil Painting. National Park Service, via [Arkivism](https://arkivism.com/work/nps-c8f4dd76-1dd8-b71b-0b26-b96fb7c3b764?utm_source=credit&utm_medium=referral)
+- Landscape, Louis Patru. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-4165?utm_source=credit&utm_medium=referral)
+- A Brook in the Forest, Gustave Courbet. The Met, via [Arkivism](https://arkivism.com/work/met-436010?utm_source=credit&utm_medium=referral)
+- The Reichenbach Falls with the Wetterhorn, Jakob Christoph Miville. Kunstmuseum Basel, via [Arkivism](https://arkivism.com/work/kmb-230?utm_source=credit&utm_medium=referral)
