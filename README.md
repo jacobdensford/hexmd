@@ -1,8 +1,6 @@
 # hexmd
 
-Hexmd is a hex map viewing tool.
-
-Hexes were built "the old way" for browser compatibility, following the guide 
+A hexcrawl dashboard for referees and players.
 
 ## Inspiration
 
