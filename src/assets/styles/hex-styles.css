@@ -6,6 +6,7 @@
 
     --background-color: #F9F6EEcc;
     --text-color: #1b1b1b;
+    --accent-color: #355d66;
 
     --hex-size: min(10vw, 160px);
     --hex-text-color: #F9F6EE;
@@ -352,6 +353,12 @@ footer svg {
     max-width: calc(100%);
     background-color: var(--background-color);
     color: var(--text-color);
+}
+
+#hexes-info h1,
+#hexes-info h2,
+#hexes-info h3 {
+    color: var(--accent-color);
 }
 
 .hex-info {

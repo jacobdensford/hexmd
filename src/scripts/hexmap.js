@@ -187,7 +187,7 @@ function contentHtml(content) {
     if (content.type) {
         contentLi.classList.add(content.type);
     }
-    contentName.innerText = `${content.name}: `;
+    contentName.innerText = `${content.name}. `;
     contentDescription.innerText = content.description;
     contentLi.appendChild(contentName);
     contentLi.appendChild(contentDescription);
