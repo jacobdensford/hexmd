@@ -11,14 +11,12 @@
             "name": "The Iron Coral",
             "description": "A ruddy coral juts from the choppy sea.",
             "terrain": "coral",
-            "contents": [
-                "The Iron Coral is a jagged, metallic form growing out of the sparkling ocean. Cavernous holes beckon from its sponge-like shell."
-            ],
             "pois": [
                 {
                     "name": "The Iron Coral",
                     "description": "A jagged, metallic form grows out of the sparkling ocean. Cavernous holes beckon from its sponge-like shell.",
-                    "type": "dungeon"
+                    "type": "dungeon",
+                    "visibility": "landmark"
                 }
             ]
         }, {
@@ -151,13 +149,12 @@
             "name": "Hopesend",
             "description": "Windswept sea town.",
             "terrain": "city",
-            "contents": [
-                "Hopesend is the last port of the north, from which those desperate or foolhardy enough to think adventuring is a legitimate line of work strike out into the Fallen Marsh."
-            ],
+            "contents": [],
             "pois": [
                 {
                     "name": "Hopesend",
-                    "description": "",
+                    "description": "Hopesend is the last port of the north, from which those desperate or foolhardy enough to think adventuring is a legitimate line of work strike out into the Fallen Marsh.",
+                    "visibility": "landmark",
                     "type": "settlement"
                 }
             ]

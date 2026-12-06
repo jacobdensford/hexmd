@@ -166,12 +166,31 @@ function hexInfoHtml(hex) {
     hexInfo.appendChild(header);
     if (hex.contents) {
         for (const content of hex.contents) {
-            const contentLi = document.createElement('li'); 
-            contentLi.innerText = content;
-            contents.appendChild(contentLi);
-            console.log(content);
+            contents.appendChild(contentHtml(content));
+        }
+    }
+    if (hex.pois) {
+        for (const poi of hex.pois) {
+            contents.appendChild(contentHtml(poi));
         }
     }
     hexInfo.appendChild(contents);
     return hexInfo;
 }
+
+function contentHtml(content) {
+    const contentLi = document.createElement('li');
+    const contentName = document.createElement('strong');
+    const contentDescription = document.createElement('span');
+    contentLi.classList.add("hex-content");
+    contentLi.classList.add(content.visibility);
+    if (content.type) {
+        contentLi.classList.add(content.type);
+    }
+    contentName.innerText = `${content.name}: `;
+    contentDescription.innerText = content.description;
+    contentLi.appendChild(contentName);
+    contentLi.appendChild(contentDescription);
+    return contentLi;
+}
+

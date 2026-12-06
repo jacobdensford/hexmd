@@ -1,15 +1,15 @@
 /* Variables */
 
 :root {
-    --header-background-color: black;
-    --header-text-color: white;
+    --header-background-color: #1b1b1b;
+    --header-text-color: #F9F6EE;
 
-    --background-color: #ffffffcc;
-    --text-color: black;
+    --background-color: #F9F6EEcc;
+    --text-color: #1b1b1b;
 
     --hex-size: min(10vw, 160px);
-    --hex-text-color: white;
-    --hex-text-outline-color: black;
+    --hex-text-color: #F9F6EE;
+    --hex-text-outline-color: #1b1b1b;
     --hexmap-background-color: darkblue;
     --hexmap-background-image: url('../images/ocean.jpg');
 
@@ -124,6 +124,7 @@ footer img {
 #menu {
     cursor: pointer;
     position: fixed;
+    z-index: 99;
 }
 
 #menu-button {
@@ -321,11 +322,11 @@ footer img {
     content: "";
 }
 
-.dungeon {
+.poi.dungeon {
     background-image: var(--dungeon-image);
 }
 
-.settlement {
+.poi.settlement {
     background-image: var(--settlement-image);
 }
 
@@ -372,7 +373,32 @@ footer img {
 
 .hex-contents {
     list-style: none;
-    padding: 0;
+}
+
+.hex-content {
+    position: relative;
+}
+
+.hex-content::before {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    height: 1em;
+    width: 1em;
+    align-self: baseline;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: baseline;
+    left: -1.2em;
+    top: 0.2em;
+}
+
+.hex-content.dungeon::before {
+    background-image: var(--dungeon-image);
+}
+
+.hex-content.settlement::before {
+    background-image: var(--settlement-image);
 }
 
 @media (prefers-reduced-motion: no-preference) {
