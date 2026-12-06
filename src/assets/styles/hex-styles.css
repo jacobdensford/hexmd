@@ -119,6 +119,10 @@ footer img {
     filter: invert(100%);
 }
 
+footer svg {
+    fill: var(--background-color);
+}
+
 /* ====== Menu ====== */
 
 #menu {
