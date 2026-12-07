@@ -1,0 +1,13 @@
+{
+    "terrain": [
+        "forest",
+        "jungle",
+        "desert",
+        "mountains",
+        "hills",
+        "swamp",
+        "grassland",
+        "barren",
+        "water"
+    ]
+}

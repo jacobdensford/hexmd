@@ -14,28 +14,41 @@
     --hexmap-background-color: darkblue;
     --hexmap-background-image: url('../images/ocean.jpg');
 
-    --plains-color: green;
-    --plains-image: url('../images/plains.png');
     --forest-color: darkgreen;
     --forest-image: url('../images/forest.jpg');
     --mountains-color: darkgrey;
     --mountains-image: url('../images/mountains.jpg');
     --water-color: darkblue;
-    --water-image: none;
-    --marsh-color: lightgreen;
-    --marsh-image: url('../images/marsh.jpg');
-    --beach-image: url('../images/beach.jpg');
-    --beach-color: tan;
+    --water-image: url('../images/ocean.jpg');
+    --ocean-color: darkblue;
     --ocean-image: url('../images/ocean.jpg');
+    --marsh-color:: lightgreen;
+    --marsh-image: url('../images/swamp.jpg');
+    --swamp-color: lightgreen;
+    --swamp-image: url('../images/swamp.jpg');
+    --beach-color: tan;
+    --beach-image: url('../images/beach.jpg');
+    --desert-color: tan;
+    --desert-image: url('../images/beach.jpg');
     --grassland-color: green;
     --grassland-image: url('../images/grassland.jpg');
     --city-color: brown;
     --city-image: url('../images/city.jpg');
     --coral-color: coral;
     --coral-image: url('../images/coral.jpg');
+    --jungle-color: darkgreen;
+    --jungle-image: url('');
+    --hills-color: gray;
+    --hills-image: url('');
+    --barren-color: lightgray;
+    --barren-image: url('');
 
     --settlement-image: url('../images/settlement.png');
     --dungeon-image: url('../images/dungeon.png');
+    --landmark-image: "\1F315\FE0E";
+    --hidden-image: "\1F313\FE0E";
+    --secret-image: "\1F311\FE0E";
+
 }
 
 /* ====== Resets ====== */
@@ -109,9 +122,6 @@ footer {
     gap: 2rem;
     justify-content: center;
     align-items: center;
-    /*background-color: var(--hexmap-background-color);
-    background-image: var(--hexmap-background-image);
-    background-size: cover;*/
     width: 100%;
     padding: 1rem;
 }
@@ -150,9 +160,6 @@ footer svg {
     position: relative;
     width: 100%;
     text-align: center;
-    /*background-color: var(--hexmpa-background-color);
-    background-image: var(--hexmap-background-image);
-    background-size: cover;*/
     color: var(--hex-text-color);
     text-shadow: calc(var(--hex-size) / -100) 0 var(--hex-text-outline-color), calc(var(--hex-size) / 100) 0 var(--hex-text-outline-color), 0 calc(var(--hex-size) / -100) var(--hex-text-outline-color), 0 calc(var(--hex-size) / 100) var(--hex-text-outline-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / 200) var(--hex-text-outline-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / -200) var(--hex-text-outline-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / 200) var(--hex-text-outline-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / -200) var(--hex-text-outline-color);
 }
@@ -170,13 +177,6 @@ footer svg {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    /*background-color: var(--hexmap-background-color);
-    background-image: var(--hexmap-background-image);
-    background-size: cover;*/
-    /* height: max-content;*/
-    /* width: fit-content;*/
-    /*max-width: calc(100vw - 2rem);*/
-    /*border: 4px solid black;*/
     padding: calc(var(--hex-size) * 0.1);
 }
 
@@ -276,6 +276,11 @@ footer svg {
     background-image: var(--marsh-image);
 }
 
+.swamp {
+    background-color: var(--swamp-color);
+    background-image: var(--swamp-image);
+}
+
 .beach {
     background-color: var(--beach-color);
     background-image: var(--beach-image);
@@ -299,6 +304,26 @@ footer svg {
 .coral {
     background-color: var(--coral-color);
     background-image: var(--coral-image);
+}
+
+.jungle {
+    background-color: var(--jungle-color);
+    background-image: var(--jungle-image);
+}
+
+.desert {
+    background-color: var(--desert-color);
+    background-image: var(--desert-image);
+}
+
+.hills {
+    background-color: var(--hills-color);
+    background-image: var(--hills-image);
+}
+
+.barren {
+    background-color: var(--barren-color);
+    background-image: var(--barren-image);
 }
 
 /* ====== Hex Icons ====== */
@@ -376,6 +401,7 @@ footer svg {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    color: var(--accent-color);
 }
 
 .hex-description {
@@ -388,27 +414,57 @@ footer svg {
 
 .hex-content {
     position: relative;
+    margin-bottom: 0.4rem;
+}
+
+.hex-content:last-child {
+    margin-bottom: 0;
 }
 
 .hex-content::before {
     position: absolute;
     content: "";
     display: inline-block;
-    height: 1em;
-    width: 1em;
-    align-self: baseline;
+    height: 0.8em;
+    width: 0.8em;
     background-size: contain;
     background-repeat: no-repeat;
     background-position: baseline;
-    left: -1.2em;
-    top: 0.2em;
+    left: -1.8em;
+    top: 0;
+    color: var(--accent-color);
 }
 
-.hex-content.dungeon::before {
+.hex-content::after {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    height: 1em;
+    width: 1em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: baseline;
+    left: -3em;
+    top: 0.15em;
+}
+
+.hex-content.landmark::before {
+    content: var(--landmark-image);
+}
+
+.hex-content.hidden::before {
+    content: var(--hidden-image);
+}
+
+.hex-content.secret::before {
+    content: var(--secret-image);
+}
+
+.hex-content.dungeon::after {
     background-image: var(--dungeon-image);
 }
 
-.hex-content.settlement::before {
+.hex-content.settlement::after {
     background-image: var(--settlement-image);
 }
 

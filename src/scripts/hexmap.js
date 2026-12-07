@@ -145,7 +145,11 @@ function hexesInfoHtml(hexesArr) {
 }   
 
 function hexInfoHtml(hex) {
-    if (!hex.description && !hex.contents && !hex.pois) {
+    if (
+        (!hex.description || hex.description.length === 0) && 
+        (!hex.contents || hex.contents.length === 0) && 
+        (!hex.pois || hex.pois.length === 0)
+        ) {
         return null;
     }
     const hexInfo = document.createElement("section");
