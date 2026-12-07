@@ -7,7 +7,13 @@ const newHexmap = hexmapGenerator([6,4], terrainTypes.terrain);
 
 console.log(newHexmap);
 
+const newHex = newHexmap.getHex([3,2]);
+
+console.log(newHex);
+
 document.addEventListener("DOMContentLoaded", () => {
     hexmapHtml(newHexmap);
+    console.log(newHexmap.getAdjacentHexes(newHex));
+
 });
 

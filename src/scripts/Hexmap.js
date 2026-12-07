@@ -57,6 +57,15 @@ class Hexmap {
         }
     }
 
+    getHex(hexNumberArr) {
+        const column = hexNumberArr[0];
+        const row = hexNumberArr[1];
+        return this.hexes.filter(
+            hex => hex.number[0] === column 
+            && hex.number[1] === row
+        )[0];
+    }
+
     getHexNorth(currentHex) {
         const hex = getHex(currentHex, 0);
         if (hex) {
@@ -66,23 +75,79 @@ class Hexmap {
         }
     }
 
-    getHex = (currentHex, direction) => {
-        const currentColumn = currentHex.getColumn();
-        const currentRow = currentHex.getRow();
-        let column;
-        let row;
-        let hex;
-        if (direction === 0) {
-            column = currentColumn;
-            row = currentRow - 1
-        } else if (direction === 1) {
-            column = currentColumn + 1;
-            row = currentRow + 1;
+    getHexNorthEast(currentHex) {
+        const hex = getHex(currentHex, 1);
+        if (hex) {
+            return hex;
+        } else {
+            return null;
         }
-        return this.hexes.filter(hex => 
-            hex.number[0] === column &&
-            hex.number[1] === row);
     }
+
+    getHexSouthEast(currentHex) {
+        const hex = getHex(currentHex, 2);
+        if (hex) {
+            return hex;
+        } else {
+            return null;
+        }
+    }
+
+    getHexSouth(currentHex) {
+        const hex = getHex(currentHex, 3);
+        if (hex) {
+            return hex;
+        } else {
+            return null;
+        }
+    }
+
+    getHexSouthWest(currentHex) {
+        const hex = getHex(currentHex, 4);
+        if (hex) {
+            return hex;
+        } else {
+            return null;
+        }
+    }
+
+    getHexNorthWest(currentHex) {
+        const hex = getHex(currentHex, 5);
+        if (hex) {
+            return hex;
+        } else {
+            return null;
+        }
+    }
+
+    getAdjacentHexes(currentHex) {
+        const hexes = [];
+        const currentColumn = currentHex.getHexColumn();
+        const currentRow = currentHex.getHexRow();
+        const evenColumn = 
+            currentColumn % 2 === 0 ? true : false;
+        let moves = []
+        if (evenColumn) {
+            moves = [
+                [0,-1], [1,0], [1,1], [0,1], [-1,1], [-1,0]
+            ];
+        } else {
+            moves = [
+                [0,-1], [1,-1], [1,0], [0,1], [-1,0], [-1,-1]
+            ];
+        }
+        for (const move of moves) {
+            console.log(move);
+            hexes.push(
+                this.hexes.filter( hex => 
+                    hex.number[0] === currentColumn + move[0] 
+                    && hex.number[1] === currentRow + move[1]
+                )[0]
+            );
+        }
+        return hexes;
+    }
+
 }
 
 class Hex {
