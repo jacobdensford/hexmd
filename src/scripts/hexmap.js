@@ -1,4 +1,4 @@
-function hexmapHtml(hexmapObj) {
+export default function hexmapHtml(hexmapObj) {
     const { name, description, scale, hexes, routes, waterways, hazards } = hexmapObj;
     const hexmapMap = document.getElementById("hexmap-map");
     const newHexmapMap = hexmapMapHtml(hexes);
@@ -197,5 +197,3 @@ function contentHtml(content) {
     contentLi.appendChild(contentDescription);
     return contentLi;
 }
-
-export { hexmapHtml };

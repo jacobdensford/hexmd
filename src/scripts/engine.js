@@ -1,4 +1,4 @@
-import { hexmapHtml } from './hexmap.js';
+import hexmapHtml from './hexmapHtml.js';
 import hexmapJson from '../data/hexmap.json' with {type: 'json'};
 import { hexmapGenerator } from './generator.js';
 import terrainTypes from '../data/terrain.json' with {type: 'json'};
