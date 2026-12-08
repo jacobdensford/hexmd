@@ -1,7 +1,7 @@
 import { rollDice } from './dice.js';
 import { Hexmap, Hex } from './Hexmap.js';
 
-export default function hexmapGenerator(sizeArr = [6,4], terrainArr) {
+function hexmapGenerator(sizeArr = [6,4], terrainArr) {
     const hexmap = new Hexmap(sizeArr[0], sizeArr[1]);
     const columns = hexmap.getColumns();
     const rows = hexmap.getRows();
@@ -16,3 +16,5 @@ export default function hexmapGenerator(sizeArr = [6,4], terrainArr) {
     }
     return hexmap;
 }
+
+export { hexmapGenerator };
