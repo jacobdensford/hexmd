@@ -200,7 +200,6 @@ footer svg {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    margin-top: auto;
 }
 
 .hexmap-nav .hexmap-column:nth-child(even) {
@@ -624,6 +623,21 @@ a:hover .hex-title::before {
 
     #menu-contents {
         transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+}
+
+@media (max-width: 500px) {
+    .hex-info {
+        display: block;
+    }
+    .hex-header {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+    .hexmap-nav {
+        margin-top: 1rem;
     }
 
 }

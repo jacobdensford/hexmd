@@ -163,6 +163,7 @@ function hexInfoHtml(hex, hexmapObj) {
     const header = document.createElement("header");
     const contents = document.createElement("ul");
     const infoDiv = document.createElement("div");
+    const headerDiv = document.createElement("div")
     const hexflower = hexflowerHtml(hex.number, hexmapObj);
     infoDiv.classList.add("info-div");
     hexInfo.classList.add("hex-info");
@@ -177,8 +178,9 @@ function hexInfoHtml(hex, hexmapObj) {
     terrain.innerText = hex.terrain;
     description.innerText = hex.description;
     headerLink.appendChild(headerText);
-    header.appendChild(headerLink);
-    header.appendChild(terrain);
+    headerDiv.appendChild(headerLink);
+    headerDiv.appendChild(terrain);
+    header.appendChild(headerDiv);
     header.appendChild(hexflower);
     hexInfo.appendChild(header);
     if (hex.description && hex.description !== "") {
