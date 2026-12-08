@@ -14,33 +14,33 @@
     --hexmap-background-color: darkblue;
     --hexmap-background-image: url('../images/ocean.jpg');
 
-    --forest-color: darkgreen;
+    --forest-color: #a0d761;
     --forest-image: url('../images/forest.jpg');
-    --mountains-color: darkgrey;
+    --mountains-color: #ac994d;
     --mountains-image: url('../images/mountains.jpg');
-    --water-color: darkblue;
+    --water-color: #7bc4f9;
     --water-image: url('../images/ocean.jpg');
-    --ocean-color: darkblue;
+    --ocean-color: #66b3fb;
     --ocean-image: url('../images/ocean.jpg');
-    --marsh-color:: lightgreen;
+    --marsh-color:: #d9f2af;
     --marsh-image: url('../images/swamp.jpg');
-    --swamp-color: lightgreen;
+    --swamp-color: #d9f2af;
     --swamp-image: url('../images/swamp.jpg');
-    --beach-color: tan;
+    --beach-color: #eee467;
     --beach-image: url('../images/beach.jpg');
-    --desert-color: tan;
+    --desert-color: #eee467;
     --desert-image: url('../images/beach.jpg');
-    --grassland-color: green;
+    --grassland-color: #9ad27b;
     --grassland-image: url('../images/grassland.jpg');
-    --city-color: brown;
+    --city-color: grey;
     --city-image: url('../images/city.jpg');
     --coral-color: coral;
     --coral-image: url('../images/coral.jpg');
-    --jungle-color: darkgreen;
+    --jungle-color: #587d1d;
     --jungle-image: url('');
-    --hills-color: gray;
+    --hills-color: #e0db5d;
     --hills-image: url('');
-    --barren-color: lightgray;
+    --barren-color: #dcd15f;
     --barren-image: url('');
 
     --settlement-image: url('../images/settlement.png');
@@ -48,7 +48,6 @@
     --landmark-image: "\1F315\FE0E";
     --hidden-image: "\1F313\FE0E";
     --secret-image: "\1F311\FE0E";
-
 }
 
 /* ====== Resets ====== */

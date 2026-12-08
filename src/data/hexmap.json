@@ -16,7 +16,7 @@
                     "name": "The Iron Coral",
                     "description": "A jagged, metallic form growing out of the sparkling ocean. Cavernous holes beckon from its sponge-like shell.",
                     "type": "dungeon",
-                    "visibility": "hidden"
+                    "visibility": "landmark"
                 }
             ]
         }, {
@@ -150,15 +150,7 @@
             "description": "Windswept sea town.",
             "terrain": "city",
             "contents": [
-                { 
-                    "name": "Side-town",
-                    "description": "Some words about the side town that doesn't actually exist.",
-                    "visibility": "secret"
-                }, { 
-                    "name": "Side-town2",
-                    "description": "Some words about the side town that doesn't actually exist.",
-                    "visibility": "hidden"
-                }
+                
             ],
             "pois": [
                 {
