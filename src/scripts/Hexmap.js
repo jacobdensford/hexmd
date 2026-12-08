@@ -137,7 +137,6 @@ class Hexmap {
             ];
         }
         for (const move of moves) {
-            console.log(move);
             hexes.push(
                 this.hexes.filter( hex => 
                     hex.number[0] === currentColumn + move[0] 

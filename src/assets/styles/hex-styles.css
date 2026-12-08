@@ -5,6 +5,7 @@
     --header-text-color: #F9F6EE;
 
     --background-color: #F9F6EEcc;
+    --background-image: url('../images/background.jpg');
     --text-color: #1b1b1b;
     --accent-color: #355d66;
 
@@ -13,6 +14,8 @@
     --hex-text-outline-color: #1b1b1b;
     --hexmap-background-color: darkblue;
     --hexmap-background-image: url('../images/ocean.jpg');
+
+    --hexflower-size: 3rem;
 
     --forest-color: #a0d761;
     --forest-image: url('../images/forest.jpg');
@@ -58,18 +61,29 @@
 
 body {
     margin: 0;
+    font-family: 'Garamond', serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+blockquote {
+    margin: 1rem 0.6rem;
+    padding-left: 1.4rem;
 }
 
 /* ====== Page Layout ====== */
 
 body {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
     min-height: 100vh;
     background-color: var(--hexmap-background-color);
-    background-image: var(--hexmap-background-image);
+    background-image: var(--background-image);
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
@@ -136,9 +150,15 @@ footer svg {
 /* ====== Menu ====== */
 
 #menu {
-    cursor: pointer;
+    position: relative;
+}
+
+#menu.visible {
     position: fixed;
-    z-index: 99;
+    z-index: 97;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 #menu-button {
@@ -147,10 +167,96 @@ footer svg {
     top: 0;
     left: 0;
     margin: 1rem;
+    z-index: 99;
+}
+
+#menu-button svg {
+    stroke: var(--background-color);
+}
+
+#menu-button.visible svg {
+    stroke: var(--text-color);
 }
 
 #menu-contents {
-    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 98;
+    height: 100vh;
+    width: min(100vw, 40ch);
+    padding: 1rem;
+    background-color: var(--background-color);
+    transform: translateX(-100%);
+}
+
+#menu-contents.visible {
+    transform: translateX(0);
+}
+
+/* ====== Hexmap Hexflower Nav ====== */
+
+.hexmap-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.hexmap-nav .hexmap-column:nth-child(even) {
+    margin-top: 0;
+    margin-left: calc(var(--hexflower-size) * -0.256);
+    margin-right: calc(var(--hexflower-size) * -0.256);
+}
+
+.hexmap-nav .hexmap-column:first-child {
+    margin-top: calc(var(--hexflower-size) * 0.43);
+}
+
+.hexmap-nav .hexmap-column:last-child {
+    margin-right: 0;
+    margin-top: calc(var(--hexflower-size) * 0.43);
+}
+
+.hexmap-nav .hex {
+    width: var(--hexflower-size);
+}
+
+.hexmap-nav .hex {
+    background-image: none;
+}
+
+.hexmap-nav .void {
+    background-color: var(--accent-color);
+}
+
+.hexmap-nav .hex-label {
+    font-family: Helvetica, Arial, sans-serif;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: calc(var(--hex-size) / 8);
+    color: var(--hex-text-color);
+    position: relative;
+    color: var(--accent-color);
+}
+
+.hexmap-nav .hex-name {
+    font-size: calc(var(--hex-size) / 8);
+}
+
+.hexmap-nav .hex:hover,
+.hexmap-nav .hex:focus {
+    filter: brightness(1.2);
+}
+
+.hexmap-nav .void:hover,
+.hexmap-nav .void:focus {
+    filter: none;
+}
+
+.hexmap-nav .current-hex {
+    font-weight: bold;
 }
 
 /* ====== Hexmap Map Layout ====== */
@@ -374,7 +480,7 @@ footer svg {
 #hexes-info {
     margin: 4rem auto;
     padding: 0.4rem 1rem;
-    max-width: calc(100%);
+    max-width: 100%;
     background-color: var(--background-color);
     color: var(--text-color);
 }
@@ -387,28 +493,59 @@ footer svg {
 
 .hex-info {
     margin: 1rem auto;
-    max-width: 80ch;
+    max-width: 100ch;
     border-top: 2px solid var(--text-color);
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    gap: 1rem;
 }
 
 .hex-info:last-child {
     border-bottom: 2px solid var(--text-color);
 }
 
+.hex-info .hex-description {
+    border-left: 2px solid var(--accent-color);
+    font-style: italic;
+}
+
+.hex-info:last-child {
+    padding-bottom: 1rem;
+}
+
 .hex-header {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
     color: var(--accent-color);
 }
 
-.hex-description {
-    font-style: italic;
+.hex-header a {
+    text-decoration: none;
+}
+
+.hex-title {
+    position: relative;
+    margin-bottom: 0;
+}
+
+a:hover .hex-title::before {
+    position: absolute;
+    content: "\2BAC";
+    left: -1em;
+    top: -1rem;
+}
+
+.hex-header .hex-terrain {
+    text-transform: capitalize;
+    margin-top: 0;
 }
 
 .hex-contents {
     list-style: none;
+    padding-left: 2rem;
+    margin-bottom: 0;
 }
 
 .hex-content {
@@ -475,6 +612,18 @@ footer svg {
 
     .hex {
         transition: filter 0.15s ease;
+    }
+
+    #menu {
+        transition: background-color 0.15s ease;
+    }
+
+    #menu-button svg {
+        transition: stroke 0.3s ease;
+    }
+
+    #menu-contents {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
 }
