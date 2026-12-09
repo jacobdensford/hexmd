@@ -161,9 +161,13 @@ footer svg {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
+#menu.visible + #menu-button {
+    position: fixed;
+}
+
 #menu-button {
     cursor: pointer;
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     margin: 1rem;
@@ -172,12 +176,11 @@ footer svg {
 
 #menu-button svg {
     stroke: var(--background-color);
-    filter: drop-shadow(0 0 1px black);
 }
 
-/*#menu-button.visible svg {
+#menu-button.visible svg {
     stroke: var(--text-color);
-}*/
+}
 
 #menu-contents {
     position: fixed;
@@ -466,6 +469,14 @@ footer svg {
     margin-bottom: 0;
 }
 
+.hex-header a:hover .hex-title::before {
+    position: absolute;
+    content: "\2B71";
+    left: -0.8em;
+    top: -0.2em;
+    font-variant-emoji: unicode;
+}
+
 .hex-header .hex-terrain {
     text-transform: capitalize;
     margin-top: 0;
@@ -620,11 +631,8 @@ footer svg {
         flex-direction: row;
         justify-content: space-between;
         gap: 1rem;
+        margin-bottom: 1rem;
     }
-    .hexmap-nav {
-        margin-top: 1rem;
-    }
-
 }
 
 /* ====== Special Layouts ====== */

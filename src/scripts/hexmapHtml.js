@@ -168,7 +168,7 @@ function hexInfoHtml(hex, hexmapObj) {
     infoDiv.classList.add("info-div");
     hexInfo.classList.add("hex-info");
     hexInfo.id = `hex-info-${hex.number[0]}-${hex.number[1]}`
-    headerLink.href = `#${hexInfo.id}`;
+    headerLink.href = "#top";
     headerText.classList.add("hex-title");
     terrain.classList.add("hex-terrain");
     description.classList.add("hex-description");
