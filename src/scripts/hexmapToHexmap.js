@@ -17,10 +17,14 @@ export default function hexmapToHexmap(hexmapJson) {
         if (hex.contents) {
             // later, this will make objects with Content classes
             currentHex.push(hex.contents);
+        } else {
+            currentHex.push([]);
         }
         if (hex.pois) {
             // ditto
             currentHex.push(hex.pois);
+        } else {
+            currentHex.push([]);
         }
         hexes.push(new Hex(...currentHex));
     }

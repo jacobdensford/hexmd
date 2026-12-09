@@ -602,20 +602,21 @@ footer svg {
     background-color: var(--accent-color);
 }
 
-.hexmap-nav .hex-label {
+.hexmap-nav .hex-label,
+.hexmap-nav .hex-name {
     font-family: Helvetica, Arial, sans-serif;
-    top: 25%;
+    top: 30%;
     left: 50%;
     transform: translateX(-50%);
-    font-size: calc(var(--hex-size) / 8);
+    font-size: calc(var(--hexflower-size) / 3);
     color: var(--hex-text-color);
     position: relative;
     color: var(--accent-color);
 }
 
-.hexmap-nav .hex-name {
+/*.hexmap-nav .hex-name {
     font-size: calc(var(--hex-size) / 8);
-}
+}*/
 
 .hexmap-nav .hex:hover,
 .hexmap-nav .hex:focus {

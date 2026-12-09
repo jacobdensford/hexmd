@@ -17,6 +17,8 @@ let hexmap = document.getElementById("hexmap-map");
 //const newHexmap = hexmapGenerator([6,4], terrainTypes.terrain);
 const newHexmap = hexmapToHexmap(hexmapJson);
 
+console.log(newHexmap);
+
 document.addEventListener("DOMContentLoaded", () => {
     hexmapHtml(newHexmap);
     hexmap = document.getElementById("hexmap-map");
@@ -38,19 +40,3 @@ window.addEventListener('hashchange', () => {
     }
 });
 
-//window.addEventListener('hashchange',() => {
-//    if (location.hash != "#top") {
-//        const currentHexArr = location.hash.split('-')[2].split(',');
-//        currentHexArr[0] = +currentHexArr[0];
-//        currentHexArr[1] = +currentHexArr[1];
-//        hexflowerHtml(currentHexArr, newHexmap);
-//    } else {
-//        const newHexmapNav = document.getElementById("hexmap-nav");
-//        newHexmapNav.classList.remove('visible');
-//    }
-//});
-
-//menu.addEventListener("click", () => {
-//        menu.classList.toggle("visible");
-//        menuContents.classList.toggle("visible");
-//});
