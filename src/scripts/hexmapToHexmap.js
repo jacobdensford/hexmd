@@ -1,42 +1,72 @@
 import { Hexmap, Hex } from './Hexmap.js';
 
 export default function hexmapToHexmap(hexmapJson) {
+    let name = "";
+    let description = "";
+    let scale = "";
+    const details = [];
     const hexes = [];
+    const routes = [];
+    const waterways = [];
+    const hazards = [];
     let longestColumn = 0;
     let longestRow = 0;
-    for (const hex of hexmapJson.hexes) {
-        if (hex.number[0] > longestColumn) {
-            longestColumn = hex.number[0];
-        }
-        if (hex.number[1] > longestRow) {
-            longestRow = hex.number[1];
-        }
-        const currentHex = [
-            hex.number, hex.name, hex.description, hex.terrain
-        ];
-        if (hex.contents) {
-            // later, this will make objects with Content classes
-            currentHex.push(hex.contents);
-        } else {
-            currentHex.push([]);
-        }
-        if (hex.pois) {
-            // ditto
-            currentHex.push(hex.pois);
-        } else {
-            currentHex.push([]);
-        }
-        hexes.push(new Hex(...currentHex));
+    if (hexmapJson.name) {
+        name = hexmapJson.name;
     }
-    // ditto for routes
-    // and for waterways
-    // and for hazards
-    // and for details
+    if (hexmapJson.description) {
+        description = hexmapJson.description;
+    }
+    if (hexmapJson.scale) {
+        scale = hexmapJson.scale;
+    }
+    if (hexmapJson.details) {
+        for (const detail of hexmapJson.details) {
+            details.push(detail);
+        }
+    }
+    if (hexmapJson.hexes) {
+        for (const hex of hexmapJson.hexes) {
+            if (hex.number[0] > longestColumn) {
+                longestColumn = hex.number[0];
+            }
+            if (hex.number[1] > longestRow) {
+                longestRow = hex.number[1];
+            }
+            const currentHex = [
+                hex.number, hex.name, hex.description, hex.terrain
+            ];
+            if (hex.contents) {
+                currentHex.push(hex.contents);
+            } else {
+                currentHex.push([]);
+            }
+            if (hex.pois) {
+                currentHex.push(hex.pois);
+            } else {
+                currentHex.push([]);
+            }
+            hexes.push(new Hex(...currentHex));
+        }
+    }
+    if (hexmapJson.routes) {
+        for (const route of hexmapJson.routes) {
+            routes.push(route);
+        }
+    }
+    if (hexmapJson.waterways) {
+        for (const waterway of hexmapJson.waterways) {
+            waterways.push(waterway);
+        }
+    }
+    if (hexmapJson.hazards) {
+        for (const hazard of hexmapJson.hazards) {
+            hazards.push(hazard);
+        }
+    }
     const newHexmap = [
-        hexmapJson.name, hexmapJson.description,
-        hexmapJson.scale, hexmapJson.details,
-        hexes, hexmapJson.routes,
-        hexmapJson.waterways, hexmapJson.hazards,
+        name, description, scale, details,
+        hexes, routes, waterways, hazards,
     ];
     return new Hexmap(longestColumn, longestRow, ...newHexmap);
 }

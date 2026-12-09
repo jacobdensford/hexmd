@@ -133,6 +133,7 @@ main {
 
 footer {
     margin-top: auto;
+    margin-bottom: 4rem;
     display: flex;
     flex-direction: row;
     gap: 2rem;
