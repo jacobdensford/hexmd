@@ -1,8 +1,8 @@
 import { rollDice } from './dice.js';
 import { Hexmap, Hex } from './Hexmap.js';
 
-function hexmapGenerator(sizeArr = [6,4], terrainArr) {
-    const hexmap = new Hexmap(sizeArr[0], sizeArr[1]);
+function hexmapGenerator(terrainArr, sizeArr = [6,4], scale = "6 miles", name = "Untitled Hexmap", description = "A randomly generated Hexmap") {
+    const hexmap = new Hexmap(sizeArr[0], sizeArr[1], name, description, scale);
     const columns = hexmap.getColumns();
     const rows = hexmap.getRows();
     for (let i = 1; i <= columns; i++) {

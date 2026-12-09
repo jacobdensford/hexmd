@@ -14,8 +14,8 @@ let activeHex;
 
 let hexmap = document.getElementById("hexmap-map");
 
-//const newHexmap = hexmapGenerator([6,4], terrainTypes.terrain);
-const newHexmap = hexmapToHexmap(hexmapJson);
+const newHexmap = hexmapGenerator(terrainTypes.terrain, [9,5]);
+//const newHexmap = hexmapToHexmap(hexmapJson);
 
 document.addEventListener("DOMContentLoaded", () => {
     hexmapHtml(newHexmap);
