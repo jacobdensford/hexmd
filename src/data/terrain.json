@@ -8,6 +8,8 @@
         "swamp",
         "grassland",
         "barren",
-        "water"
-    ]
+        "water",
+        "tundra"
+    ],
+    "blank": ["blank"]
 }

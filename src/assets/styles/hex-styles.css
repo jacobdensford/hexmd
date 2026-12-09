@@ -12,7 +12,7 @@
     --hex-size: min(10vw, 160px);
     --hex-text-color: #F9F6EE;
     --hex-text-outline-color: #1b1b1b;
-    --hexmap-background-color: darkblue;
+    --hexmap-background-color: #1b1b1b;
     --hexmap-background-image: url('../images/ocean.jpg');
 
     --hexflower-size: 3rem;
@@ -40,11 +40,14 @@
     --coral-color: coral;
     --coral-image: url('../images/coral.jpg');
     --jungle-color: #587d1d;
-    --jungle-image: url('');
+    --jungle-image: url('../images/jungle.jpg');
     --hills-color: #e0db5d;
-    --hills-image: url('');
+    --hills-image: url('../images/hills.jpg');
     --barren-color: #dcd15f;
-    --barren-image: url('');
+    --barren-image: url('../images/barren.jpg');
+    --tundra-color: #F9F6EE;
+    --tundra-image: url('../images/tundra.jpg');
+    --blank-color: var(--background-color);
 
     --settlement-image: url('../images/settlement.png');
     --dungeon-image: url('../images/dungeon.png');
@@ -291,6 +294,11 @@ footer svg {
     overflow: hidden;
 }
 
+.blank {
+    background-color: var(--blank-color);
+    background-image: none;
+}
+
 .plains {
     background-color: var(--plains-color);
     background-image: var(--plains-image);
@@ -374,6 +382,11 @@ footer svg {
 .barren {
     background-color: var(--barren-color);
     background-image: var(--barren-image);
+}
+
+.tundra {
+    background-color: var(--tundra-color);
+    background-image: var(--tundra-image);
 }
 
 /* ====== Hex Icons ====== */

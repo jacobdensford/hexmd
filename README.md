@@ -24,3 +24,7 @@ A hexcrawl dashboard for referees and players.
 - The Reichenbach Falls with the Wetterhorn, Jakob Christoph Miville. Kunstmuseum Basel, via [Arkivism](https://arkivism.com/work/kmb-230?utm_source=credit&utm_medium=referral)
 - Shells and Marine Plants, Henricus Franciscus Wiertz. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-2202?utm_source=credit&utm_medium=referral)
 - The Allegory of Good and Bad Government, Ambrogio Lorenzetti. Wikimedia Commons, via [Arkivism](https://arkivism.com/work/masterworks-q2401235?utm_source=credit&utm_medium=referral)
+- Fight Between a Tiger and a Buffalo, Henri Rousseau. Cleveland Museum of Art, via [Arkivism](https://arkivism.com/work/cma-126769?utm_source=credit&utm_medium=referral)
+- The Dunes at Camiers, Charles-François Daubigny. Minneapolis Institute of Art, via [Arkivism](https://arkivism.com/work/mia-3531?utm_source=credit&utm_medium=referral)
+- Coast of Maine, Winslow Homer. Art Institute of Chicago, via [Arkivism](https://arkivism.com/work/aic-8971?utm_source=credit&utm_medium=referral)
+- Landscape near Chiusi, Tuscany, Alexandre Desgoffe. Art Institute of Chicago, via [Arkivism](https://arkivism.com/work/aic-250451?utm_source=credit&utm_medium=referral)
