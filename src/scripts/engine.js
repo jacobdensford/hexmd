@@ -9,6 +9,8 @@ const menuButton = document.getElementById("menu-button");
 const menuContents = document.getElementById("menu-contents");
 const hexmapNav = document.getElementById("hexmap-nav");
 
+let activeHex;
+
 let hexmap = document.getElementById("hexmap-map");
 
 const newHexmap = hexmapGenerator([6,4], terrainTypes.terrain);
@@ -43,6 +45,16 @@ menuButton.addEventListener("click", () => {
     menu.classList.toggle("visible");
     menuButton.classList.toggle("visible");
     menuContents.classList.toggle("visible");
+});
+
+window.addEventListener('hashchange', () => {
+    if (activeHex) {
+        activeHex.classList.remove("active");
+    }
+    activeHex = document.querySelector(location.hash);
+    if (activeHex) {
+        activeHex.classList.add("active");
+    }
 });
 
 //window.addEventListener('hashchange',() => {

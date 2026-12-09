@@ -39,16 +39,13 @@ export default function hexflowerHtml(hexArr, hexmap) {
     hexflower.removeAttribute('id');
     for (const child of hexflower.children) {
         for (const hex of child.children) {
-            const hexNumber = hex.id.split("-")[1];
+            const hexNumberArr = 
+                [+hex.id.split("-")[1], +hex.id.split("-")[2]];
             hex.removeAttribute('id');
-            const hexNumberArr = [];
-            hexNumberArr[0] = +hexNumber.split(",")[0];
-            hexNumberArr[1] = +hexNumber.split(",")[1];
             if (hexNumberArr[0] === hexArr[0] 
                 && hexNumberArr[1] === hexArr[1]) {
                 hex.classList.add("current-hex");
             }
-            console.log(hex);
         }
     }
     return hexflower;

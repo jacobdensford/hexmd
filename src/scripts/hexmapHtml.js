@@ -104,17 +104,17 @@ function balanceHexColumns(hexColumnsArrs) {
 
 function hexHtml(hexObj, flower = false) {
     const hex = document.createElement("a");
-    hex.id = `hex-${hexObj.number[0]},${hexObj.number[1]}`;
+    hex.id = `hex-${hexObj.number[0]}-${hexObj.number[1]}`;
     hex.classList.add("hex", hexObj.terrain ? hexObj.terrain : "void");
     const hexLabel = document.createElement("div");
     hexLabel.classList.add("hex-label");
     if (hexObj.name && hexObj.name !== "void") {
             hexLabel.innerText = hexObj.name;
             hexLabel.classList.add("hex-name");
-            hex.href = `#hex-info-${hexObj.number[0]},${hexObj.number[1]}`;
+            hex.href = `#hex-info-${hexObj.number[0]}-${hexObj.number[1]}`;
     } else if (hexObj.number && hexObj.name !== "void") {
         hexLabel.innerText = hexObj.number;
-        hex.href = `#hex-info-${hexObj.number[0]},${hexObj.number[1]}`;
+        hex.href = `#hex-info-${hexObj.number[0]}-${hexObj.number[1]}`;
     }
     hex.appendChild(hexLabel);
     if (hexObj.pois) {
@@ -167,8 +167,8 @@ function hexInfoHtml(hex, hexmapObj) {
     const hexflower = hexflowerHtml(hex.number, hexmapObj);
     infoDiv.classList.add("info-div");
     hexInfo.classList.add("hex-info");
-    hexInfo.id = `hex-info-${hex.number[0]},${hex.number[1]}`
-    headerLink.href = "#top";
+    hexInfo.id = `hex-info-${hex.number[0]}-${hex.number[1]}`
+    headerLink.href = `#${hexInfo.id}`;
     headerText.classList.add("hex-title");
     terrain.classList.add("hex-terrain");
     description.classList.add("hex-description");
