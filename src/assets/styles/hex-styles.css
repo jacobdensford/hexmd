@@ -25,7 +25,7 @@
     --water-image: url('../images/ocean.jpg');
     --ocean-color: #66b3fb;
     --ocean-image: url('../images/ocean.jpg');
-    --marsh-color:: #d9f2af;
+    --marsh-color: #d9f2af;
     --marsh-image: url('../images/swamp.jpg');
     --swamp-color: #d9f2af;
     --swamp-image: url('../images/swamp.jpg');
@@ -208,8 +208,13 @@ footer svg {
     text-shadow: calc(var(--hex-size) / -100) 0 var(--hex-text-outline-color), calc(var(--hex-size) / 100) 0 var(--hex-text-outline-color), 0 calc(var(--hex-size) / -100) var(--hex-text-outline-color), 0 calc(var(--hex-size) / 100) var(--hex-text-outline-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / 200) var(--hex-text-outline-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / -200) var(--hex-text-outline-color), calc(var(--hex-size) / -200) calc(var(--hex-size) / 200) var(--hex-text-outline-color), calc(var(--hex-size) / 200) calc(var(--hex-size) / -200) var(--hex-text-outline-color);
 }
 
+#hexmap-title {
+    margin: 4rem 1rem 0.4rem;
+}
+
 #hexmap-description {
     font-style: italic;
+    margin-top: 0.4rem;
 }
 
 #hexmap-scale p {
@@ -283,6 +288,7 @@ footer svg {
 
 .hex {
     background-size: cover;
+    overflow: hidden;
 }
 
 .plains {
@@ -438,6 +444,10 @@ footer svg {
     display: grid;
     grid-template-columns: 1fr 4fr;
     gap: 1rem;
+}
+
+.hex-info:first-child {
+    margin-top: 1rem;
 }
 
 .hex-info:last-child {
@@ -619,6 +629,10 @@ footer svg {
 
 .hexmap-nav .current-hex {
     font-weight: bolder;
+}
+
+.hexmap-nav .pois {
+    display: none;
 }
 
 /* ====== Responsive Layout ====== */

@@ -2,7 +2,6 @@ import { hexmapMapHtml } from './hexmapHtml.js';
 import { Hex } from './Hexmap.js';
 
 export default function hexflowerHtml(hexArr, hexmap) {
-    const hexmapNav = document.getElementById("hexmap-nav");
     const currentHex = hexmap.getHex(hexArr);
     const adjacentHexes = hexmap.getAdjacentHexes(currentHex);
     let moves;

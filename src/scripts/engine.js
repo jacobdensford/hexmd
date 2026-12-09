@@ -3,6 +3,7 @@ import hexflowerHtml from './hexflowerHtml.js';
 import hexmapJson from '../data/hexmap.json' with {type: 'json'};
 import { hexmapGenerator } from './generator.js';
 import terrainTypes from '../data/terrain.json' with {type: 'json'};
+import hexmapToHexmap from './hexmapToHexmap.js';
 
 const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menu-button");
@@ -13,28 +14,8 @@ let activeHex;
 
 let hexmap = document.getElementById("hexmap-map");
 
-const newHexmap = hexmapGenerator([6,4], terrainTypes.terrain);
-
-newHexmap.hexes[0].setDescription("This first hex on the map is a special hex. From here, your adventure begins!");
-newHexmap.hexes[0].setContents([
-    {
-        name: "The Obvious Thing",
-        description: "This is an obvious thing that you can see right away. It is a landmark.",
-        visibility: "landmark"
-    }, {
-        name: "Another Landmark",
-        description: "This is annother obvious thing that you can see right away. It is another landmark.",
-        visibility: "landmark"
-    }, {
-        name: "A Less Obvious Thing",
-        description: "This thing here takes a little bit of looking to find. You might say it's hidden.",
-        visibility: "hidden"
-    }, {
-        name: "Shhhh!",
-        description: "This thing is very secret. It will take secret knowledge or risky tasks to find this thing.",
-        visibility: "secret"
-    }
-]);
+//const newHexmap = hexmapGenerator([6,4], terrainTypes.terrain);
+const newHexmap = hexmapToHexmap(hexmapJson);
 
 document.addEventListener("DOMContentLoaded", () => {
     hexmapHtml(newHexmap);
