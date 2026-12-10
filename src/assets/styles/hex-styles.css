@@ -164,6 +164,7 @@ footer svg {
 
 #menu {
     position: relative;
+    font-family: Helvetica, Arial, sans-serif;
 }
 
 #menu.visible {
@@ -219,6 +220,7 @@ footer svg {
 
 #menu-contents li {
     margin: 1rem;
+    font-weight: bold;
 }
 
 #menu-contents li a {

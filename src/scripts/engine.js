@@ -49,10 +49,15 @@ hexmapForm.addEventListener("submit", (event) => {
 const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menu-button");
 const menuContents = document.getElementById("menu-contents");
+const newHexmapButton = document.getElementById("new-hexmap");
 menuButton.addEventListener("click", () => {
     menu.classList.toggle("visible");
     menuButton.classList.toggle("visible");
     menuContents.classList.toggle("visible");
+});
+newHexmapButton.addEventListener("click", () => {
+    localStorage.removeItem("hexmaps");
+    location.reload;
 });
 
 // Set active hex info for highlighting and such
