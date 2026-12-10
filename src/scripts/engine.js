@@ -70,15 +70,18 @@ function uploadHexmap(event) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-        const json = reader.result;
         try {
-            JSON.parse(json);
+            const json = reader.result;
+            const hexmapJson = JSON.parse(json);
+            localStorage.setItem('hexmap', json);
+            localHexmap = hexmapToHexmap(hexmapJson);
+            placeHexmap(localHexmap);
+            event.target.value = '';
+            console.log('Hexmap uploaded successfully!');
         } catch {
             console.error('Invalid JSON file!');
-            return;
         }
-        localStorage.setItem('hexmap', json);
-        console.log('Hexmap uploaded successfully!');
+
     }
     reader.readAsText(file);
 }
@@ -95,16 +98,13 @@ newHexmapButton.addEventListener("click", () => {
 });
 downloadHexmapButton.addEventListener("click", () => {
     event.preventDefault();
-    console.log("click");
     downloadHexmap();
 });
 uploadHexmapButton.addEventListener("change", (event) => {
     uploadHexmap(event);
-    localHexmap = hexmapToHexmap(
-        JSON.parse(localStorage.getItem("hexmap"))
-    );
-    placeHexmap(localHexmap);
-    window.location.reload();
+    menu.classList.toggle("visible");
+    menuButton.classList.toggle("visible");
+    menuContents.classList.toggle("visible");
 });
 
 // Set active hex info for highlighting and such
