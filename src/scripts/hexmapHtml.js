@@ -3,11 +3,17 @@ import hexflowerHtml from './hexflowerHtml.js';
 function hexmapHtml(hexmapObj) {
     const { name, description, scale, hexes, routes, waterways, hazards } = hexmapObj;
     const hexmapMap = document.getElementById("hexmap-map");
+    hexes.sort((a, b) => {
+        return a.number[1] - b.number[1];
+    });
+    hexes.sort((a, b) => {
+        return a.number[0] - b.number[0];
+    });
     const newHexmapMap = hexmapMapHtml(hexes);
     hexmapMap.parentNode.replaceChild(newHexmapMap, hexmapMap);
     const longest = hexmapSize(hexes);
     const r = document.querySelector(':root');
-    r.style.setProperty('--hex-size', `min(${124 / longest[0]}vw, 160px`);
+    r.style.setProperty('--hex-size', `min(${100 / longest[0]}vw, 160px)`);
     document.title = name;
     const hexmapTitle = document.getElementById("hexmap-title");
     hexmapTitle.innerText = name;

@@ -4,6 +4,7 @@ import hexmapJson from '../data/hexmap.json' with {type: 'json'};
 import { hexmapGenerator } from './generator.js';
 import terrainTypes from '../data/terrain.json' with {type: 'json'};
 import hexmapToHexmap from './hexmapToHexmap.js';
+import outdoorSurvival from '../data/outdoor-survival.json' with {type: 'json'};
 
 const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menu-button");
@@ -14,8 +15,9 @@ let activeHex;
 
 let hexmap = document.getElementById("hexmap-map");
 
-const newHexmap = hexmapGenerator(terrainTypes.terrain, [9,5]);
+const newHexmap = hexmapGenerator(terrainTypes.terrain, [12,8]);
 //const newHexmap = hexmapToHexmap(hexmapJson);
+//const newHexmap = hexmapToHexmap(outdoorSurvival);
 
 document.addEventListener("DOMContentLoaded", () => {
     hexmapHtml(newHexmap);

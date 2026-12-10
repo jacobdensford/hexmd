@@ -5,8 +5,8 @@ function hexmapGenerator(terrainArr, sizeArr = [6,4], scale = "6 miles", name = 
     const hexmap = new Hexmap(sizeArr[0], sizeArr[1], name, description, scale);
     const columns = hexmap.getColumns();
     const rows = hexmap.getRows();
-    for (let i = 1; i <= columns; i++) {
-        for (let n = 1; n <= rows; n++) {
+    for (let i = 0; i <= columns; i++) {
+        for (let n = 0; n <= rows; n++) {
             const newHex = new Hex([i,n]);
             const terrainNum = rollDice(terrainArr.length) - 1;
             const hexTerrain = terrainArr[terrainNum];
