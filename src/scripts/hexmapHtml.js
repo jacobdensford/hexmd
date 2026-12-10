@@ -2,29 +2,32 @@ import hexflowerHtml from './hexflowerHtml.js';
 
 function hexmapHtml(hexmapObj) {
     const { name, description, scale, hexes, routes, waterways, hazards } = hexmapObj;
-    const hexmapMap = document.getElementById("hexmap-map");
+    const hexmapHeader = document.createElement("div");
+    hexmapHeader.id = "hexmap-header";
     hexes.sort((a, b) => {
         return a.number[1] - b.number[1];
     });
     hexes.sort((a, b) => {
         return a.number[0] - b.number[0];
     });
-    const newHexmapMap = hexmapMapHtml(hexes);
-    hexmapMap.parentNode.replaceChild(newHexmapMap, hexmapMap);
+    const hexmapMap = hexmapMapHtml(hexes);
     const longest = hexmapSize(hexes);
-    const r = document.querySelector(':root');
-    r.style.setProperty('--hex-size', `min(${100 / longest[0]}vw, 160px)`);
-    document.title = name;
-    const hexmapTitle = document.getElementById("hexmap-title");
+    const cssProperty = ['--hex-size', `min(${100 / longest[0]}vw, 160px)`];
+    const hexmapTitle = document.createElement("h1");
+    hexmapTitle.id = "hexmap-title";
     hexmapTitle.innerText = name;
-    const hexmapDescription = document.getElementById("hexmap-description");
+    const hexmapDescription = document.createElement("p");
+    hexmapDescription.id = "hexmap-description";
     hexmapDescription.innerText = description;
-    const hexmapScale = document.getElementById("hexmap-scale-detail");
-    hexmapScale.innerText = scale;
-    const hexesInfo = document.getElementById("hexes-info");
-    const newHexesInfo = hexesInfoHtml(hexes, hexmapObj);
-    hexesInfo.parentNode.replaceChild(newHexesInfo, hexesInfo);
-    return;
+    const hexmapScale = document.createElement("p");
+    hexmapScale.id = "hexmap-scale";
+    hexmapScale.innerText = `1 hex = ${scale}`;
+    const hexesInfo = hexesInfoHtml(hexes, hexmapObj);
+    hexmapHeader.appendChild(hexmapTitle);
+    hexmapHeader.appendChild(hexmapDescription);
+    hexmapHeader.appendChild(hexmapMap);
+    hexmapHeader.appendChild(hexmapScale);
+    return [hexmapHeader, hexesInfo, name, cssProperty];
 }
 
 function hexmapMapHtml(hexesArr, balance = true) {

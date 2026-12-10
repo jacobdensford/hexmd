@@ -95,6 +95,15 @@ body {
 
 main {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-grow: 2
+}
+
+footer {
+    align-self: flex-end;
 }
 
 /* ====== Header ====== */
@@ -133,7 +142,6 @@ main {
 /* ====== Footer ====== */
 
 footer {
-    margin-top: auto;
     margin-bottom: 4rem;
     display: flex;
     flex-direction: row;
@@ -201,6 +209,49 @@ footer svg {
 
 #menu-contents.visible {
     transform: translateX(0);
+}
+
+#menu-contents ul {
+    list-style: none;
+    margin: 4rem 1rem 1rem;
+    padding: 0;
+}
+
+#menu-contents li {
+    margin: 1rem;
+}
+
+#menu-contents li a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#menu-contents li a:hover,
+#menu-contents li a:active {
+    text-decoration: underline;
+}
+
+
+/* ====== Generator Form ====== */
+
+#hexmap-form {
+    display: grid;
+    max-width: 40ch;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    justify-items: stretch;
+}
+
+#hexmap-form label {
+    text-align: right;
+}
+
+#generate-submit {
+    grid-column-start: 1;
+    grid-column-end: 3;
+    max-width: 10ch;
+    justify-self: center;
+    align-self: center;
 }
 
 /* ====== Hexmap Map Layout ====== */
@@ -440,7 +491,9 @@ footer svg {
 #hexes-info {
     margin: 4rem auto;
     padding: 0.4rem 1rem;
-    max-width: 100%;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
     background-color: var(--background-color);
     color: var(--text-color);
 }
@@ -449,6 +502,12 @@ footer svg {
 #hexes-info h2,
 #hexes-info h3 {
     color: var(--accent-color);
+}
+
+#hexmap-info {
+    margin: 0 auto;
+    padding: 1rem;
+    max-width: 80ch;
 }
 
 .hex-info {

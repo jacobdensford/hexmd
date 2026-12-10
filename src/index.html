@@ -11,16 +11,12 @@
     <body>
         <div id="menu">
             <div id="menu-contents">
-                <!--<h1>Menu</h1>
-                <h2>Hexmaps</h2>
                 <ul>
-                    <li>
-                        New
-                    </li>
-                    <li>
-                        EIFM
-                    </li>
-                </ul>-->
+                    <li><a href="">Create New Hexmap</a></li>
+                    <li><a href="">Load Previous Hexmap</a></li>
+                    <li><a href="">Upload Hexmap</a></li>
+                    <li><a href="">Download Hexmap</a></li>
+                </ul>
             </div>
         </div>
         <div id="menu-button">
@@ -30,18 +26,42 @@
         <nav id="hexmap-nav">
         </nav>
         <main>
-
             <header id="hexmap-header">
-                <h1 id="hexmap-title"></h1>
-                <p id="hexmap-description"></p>
-                <nav id="hexmap-map"></nav>
-                <div id="hexmap-scale">
-                    <p>1 hex = <span id="hexmap-scale-detail"></span></p>
-                </div>
+                <h1 id="hexmap-title">hexmd</h1>
+                <p id="hexmap-description">A hexcrawl dashboard for referees and players</p>
             </header>
             <section id="hexes-info">
-                <section class="hex-info">
-                </section>
+                <div id="hexmap-info">
+                    <h1>Generate Hexmap</h1>
+                    <form id="hexmap-form">
+                        <label for="generate-name">
+                            Title
+                        </label>
+                        <input type="text" id="generate-name" value="Untitled Hexmap">
+                        <label for="generate-description">
+                            Description
+                        </label>
+                        <textarea id="generate-description">A short description.</textarea>
+                        <label for="generate-terrain">Terrain</label>
+                        <select id="generate-terrain">
+                            <option value="random" default>Random</option>
+                            <option value="blank">Blank</option>
+                        </select>
+                        <label for="generate-columns">
+                            Columns
+                        </label>
+                        <input type="number" id="generate-columns" value="12" min="0" max="50">
+                        <label for="generate-rows">
+                            Rows
+                        </label>
+                        <input type="number" id="generate-rows" value="8" min="0" max="50" >
+                        <label for="generate-scale">
+                            Scale
+                        </label>
+                        <input type="text" id="generate-scale" value="6 miles">
+                        <input type="submit" value="Generate" id="generate-submit">
+                    </form>
+                </div>
             </section>
         </main>
         <footer>
