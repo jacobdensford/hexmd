@@ -12,10 +12,15 @@
         <div id="menu">
             <div id="menu-contents">
                 <ul>
-                    <li id="new-hexmap"><a href="">Create New Hexmap</a></li>
-                    <li><a href="">Load Previous Hexmap</a></li>
-                    <li><a href="">Upload Hexmap</a></li>
-                    <li><a href="">Download Hexmap</a></li>
+                    <li><a id="new-hexmap" href="">Create New Hexmap</a></li>
+                    <li><a href="" style="display:none;">Load Previous Hexmap</a></li>
+                    <li><a id="download-hexmap" href="">Download Hexmap</a></li>
+                    <li>
+                        <details>
+                            <summary>Upload Hexmap</summary>
+                            <input type="file" id="upload-hexmap-button" accept=".json,application/json">
+                        </details>
+                    </li>
                 </ul>
             </div>
         </div>

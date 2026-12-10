@@ -7,12 +7,12 @@ import hexmapToHexmap from './hexmapToHexmap.js';
 import outdoorSurvival from '../data/outdoor-survival.json' with {type: 'json'};
 
 
-let allHexmaps = [];
-if (localStorage.getItem("hexmaps")) {
-    const hexmaps = JSON.parse(localStorage.getItem("hexmaps"));
-    allHexmaps = [...hexmaps];
-    const hexmap = hexmapToHexmap(hexmaps[0])
-    placeHexmap(hexmap);
+let localHexmap = {};
+if (localStorage.getItem("hexmap")) {
+    localHexmap = hexmapToHexmap(
+        JSON.parse(localStorage.getItem("hexmap"))
+    );
+    placeHexmap(localHexmap);
 }
 
 function placeHexmap(hexmap) {
@@ -29,20 +29,19 @@ function placeHexmap(hexmap) {
 // Hexmap generator
 const hexmapForm = document.getElementById("hexmap-form");
 if (hexmapForm) {
-hexmapForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const newHexmap = hexmapGenerator(
-        document.getElementById("generate-terrain").value === "blank" ? terrainTypes.blank : terrainTypes.terrain,
-        [document.getElementById("generate-columns").value - 1, 
-        document.getElementById("generate-rows").value - 1],
-        document.getElementById("generate-scale").value,
-        document.getElementById("generate-name").value,
-        document.getElementById("generate-description").value
-    );
-    placeHexmap(newHexmap);
-    console.log([...allHexmaps, newHexmap.getHexmapObj()]);
-    localStorage.setItem("hexmaps", JSON.stringify([...allHexmaps, newHexmap.getHexmapObj()]));
-});
+    hexmapForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        localHexmap = hexmapGenerator(
+            document.getElementById("generate-terrain").value === "blank" ? terrainTypes.blank : terrainTypes.terrain,
+            [document.getElementById("generate-columns").value, 
+            document.getElementById("generate-rows").value],
+            document.getElementById("generate-scale").value,
+            document.getElementById("generate-name").value,
+            document.getElementById("generate-description").value
+        );
+        placeHexmap(localHexmap);
+        localStorage.setItem("hexmap", JSON.stringify(localHexmap.getHexmapObj()));
+    });
 }
 
 // Manage menu
@@ -50,14 +49,62 @@ const menu = document.getElementById("menu");
 const menuButton = document.getElementById("menu-button");
 const menuContents = document.getElementById("menu-contents");
 const newHexmapButton = document.getElementById("new-hexmap");
+const downloadHexmapButton = document.getElementById("download-hexmap");
+const uploadHexmapButton = document.getElementById("upload-hexmap-button");
+
+function downloadHexmap() {
+    const json = JSON.stringify(localHexmap, null, 2);
+    const blob = new Blob([json], {
+        type: 'application/json'
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'hexmap.json';
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function uploadHexmap(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        const json = reader.result;
+        try {
+            JSON.parse(json);
+        } catch {
+            console.error('Invalid JSON file!');
+            return;
+        }
+        localStorage.setItem('hexmap', json);
+        console.log('Hexmap uploaded successfully!');
+    }
+    reader.readAsText(file);
+}
+
 menuButton.addEventListener("click", () => {
     menu.classList.toggle("visible");
     menuButton.classList.toggle("visible");
     menuContents.classList.toggle("visible");
 });
 newHexmapButton.addEventListener("click", () => {
-    localStorage.removeItem("hexmaps");
-    location.reload;
+    event.preventDefault();
+    localStorage.removeItem("hexmap");
+    window.location.reload();
+});
+downloadHexmapButton.addEventListener("click", () => {
+    event.preventDefault();
+    console.log("click");
+    downloadHexmap();
+});
+uploadHexmapButton.addEventListener("change", (event) => {
+    uploadHexmap(event);
+    localHexmap = hexmapToHexmap(
+        JSON.parse(localStorage.getItem("hexmap"))
+    );
+    placeHexmap(localHexmap);
+    window.location.reload();
 });
 
 // Set active hex info for highlighting and such
