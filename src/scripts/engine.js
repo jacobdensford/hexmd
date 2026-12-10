@@ -33,8 +33,8 @@ hexmapForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const newHexmap = hexmapGenerator(
         document.getElementById("generate-terrain").value === "blank" ? terrainTypes.blank : terrainTypes.terrain,
-        [document.getElementById("generate-columns").value, 
-        document.getElementById("generate-rows").value],
+        [document.getElementById("generate-columns").value - 1, 
+        document.getElementById("generate-rows").value - 1],
         document.getElementById("generate-scale").value,
         document.getElementById("generate-name").value,
         document.getElementById("generate-description").value
