@@ -1,9 +1,12 @@
 import hexflowerHtml from './hexflowerHtml.js';
 
 function hexmapHtml(hexmapObj) {
-    const { name, description, scale, hexes, routes, waterways, hazards } = hexmapObj;
+    const { name, description, scale, details, hexes, routes, waterways, hazards } = hexmapObj;
     const hexmapHeader = document.createElement("div");
     hexmapHeader.id = "hexmap-header";
+    const editButton = document.createElement('button');
+    editButton.classList.add("edit-button");
+    editButton.innerText = "Edit";
     hexes.sort((a, b) => {
         return a.number[1] - b.number[1];
     });
@@ -27,6 +30,7 @@ function hexmapHtml(hexmapObj) {
     hexmapHeader.appendChild(hexmapDescription);
     hexmapHeader.appendChild(hexmapMap);
     hexmapHeader.appendChild(hexmapScale);
+    hexmapHeader.appendChild(editButton);
     return [hexmapHeader, hexesInfo, name, cssProperty];
 }
 
@@ -151,6 +155,7 @@ function poiHtml(poiObj) {
 function hexesInfoHtml(hexesArr, hexmapObj) {
     const hexesInfo = document.createElement("section");
     hexesInfo.id = "hexes-info";
+    hexesInfo.appendChild(hexmapInfoHtml(hexmapObj));
     for (const hex of hexesArr) {
         const hexInfo = hexInfoHtml(hex, hexmapObj);
         if (hexInfo) {
@@ -158,7 +163,14 @@ function hexesInfoHtml(hexesArr, hexmapObj) {
         }
     }
     return hexesInfo;
-}   
+}
+
+function hexmapInfoHtml(hexmapObj) {
+    const hexmapDetails = document.createElement("section");
+    hexmapDetails.id = "hexmap-info";
+    hexmapDetails.innerText = hexmapObj.details;
+    return hexmapDetails;
+}
 
 function hexInfoHtml(hex, hexmapObj) {
     if (hex.name === " " || (!hex.terrain || hex.terrain.length === 0 || hex.terrain === " ")) {
@@ -172,7 +184,12 @@ function hexInfoHtml(hex, hexmapObj) {
     const header = document.createElement("header");
     const contents = document.createElement("ul");
     const infoDiv = document.createElement("div");
-    const headerDiv = document.createElement("div")
+    const headerDiv = document.createElement("div");
+    const editButton = document.createElement('button');
+    const hexDetails = document.createElement('div');
+    hexDetails.classList.add('hex-details');
+    editButton.classList.add("edit-button");
+    editButton.innerText = "Edit";
     const hexflower = hexflowerHtml(hex.number, hexmapObj);
     infoDiv.classList.add("info-div");
     hexInfo.classList.add("hex-info");
@@ -195,6 +212,9 @@ function hexInfoHtml(hex, hexmapObj) {
     if (hex.description && hex.description !== "") {
         infoDiv.appendChild(description);
     }
+    if (hex.details && hex.details !== "") {
+        hexInfo.appendChild(hexDetails);
+    }
     if (hex.contents) {
         for (const content of hex.contents) {
             contents.appendChild(contentHtml(content));
@@ -207,6 +227,7 @@ function hexInfoHtml(hex, hexmapObj) {
     }
     infoDiv.appendChild(contents);
     hexInfo.appendChild(infoDiv);
+    hexInfo.appendChild(editButton);
     return hexInfo;
 }
 

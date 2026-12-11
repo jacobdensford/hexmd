@@ -1,16 +1,16 @@
 class Hexmap {
     constructor(
         columns = 0, rows = 0, name = "", description = "",
-        scale = "", details = [], hexes = [],
+        scale = "", details = "", hexes = [],
         routes = [], waterways = [], hazards = []
     ) {
-        this.columns = columns;
-        this.rows = rows;
+        this.columns = +columns;
+        this.rows = +rows;
         this.name = name;
         this.description = description;
         this.scale = scale;
         this.details = details;
-        this.hexes = hexes;
+        this.hexes = hexes.sort((a, b) => a[1] - b[1]).sort((a, b) => a[0] - b[0]);
         this.routes = routes;
         this.waterways = waterways;
         this.hazards = hazards;
@@ -24,6 +24,22 @@ class Hexmap {
         return this.rows;
     }
 
+    getName() {
+        return this.name;
+    }
+
+    getDescription() {
+        return this.description;
+    }
+
+    getScale() {
+        return this.scale;
+    }
+
+    getHexes() {
+        return this.hexes;
+    }
+
     setName(name) {
         this.name = name;
     }
@@ -34,6 +50,30 @@ class Hexmap {
 
     setScale(scale) {
         this.scale = scale;
+    }
+
+    setColumns(columns) {
+        if (columns < this.columns) {
+            this.hexes = this.hexes.filter((hex) => {
+                return hex.getHexColumn() <= columns;
+            }); 
+        } else if (columns > this.columns) {
+            for (let i = +this.columns + 1; i <= columns; i++) {
+                for (let n = 1; n <= this.rows; n++) {
+                    this.hexes.push(new Hex([i,n]));
+                }
+            }
+        }
+        this.columns = columns;
+    }
+
+    setRows(rows) {
+        if (rows < this.rows) {
+            this.hexes = this.hexes.filter((hex) => {
+                return hex.getHexRow() <= rows;
+            }); 
+        }
+        this.rows = rows;
     }
 
     setDetails(detailsArr) {
@@ -147,27 +187,34 @@ class Hexmap {
         return hexes;
     }
 
+    sortHexes() {
+        this.hexes.sort((a, b) => {
+            return a.getHexColumn() - b.getHexColumn() ||
+            a.getHexRow() - b.getHexRow();
+        });
+    }
 }
 
 class Hex {
     constructor(
         numberArr = [0,0], name = "", description = "",
-        terrain = "", contents = [], pois = []
+        terrain = "blank", details = "", contents = [], pois = []
     ) {
         this.number = numberArr;
         this.name = name;
         this.description = description;
         this.terrain = terrain;
+        this.details = details;
         this.contents = contents;
         this.pois = pois;
     }
 
     getHexColumn() {
-        return this.number[0];
+        return +this.number[0];
     }
 
     getHexRow() {
-        return this.number[1];
+        return +this.number[1];
     }
     
     setName(name) {

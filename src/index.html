@@ -9,6 +9,8 @@
         <script type="module" src="./scripts/engine.js"></script>
     </head>
     <body>
+        <dialog id="edit-dialog">
+        </dialog>
         <div id="menu">
             <div id="menu-contents">
                 <ul>
@@ -16,10 +18,16 @@
                     <li><a href="" style="display:none;">Load Previous Hexmap</a></li>
                     <li><a id="download-hexmap" href="">Download Hexmap</a></li>
                     <li>
-                        <details>
-                            <summary>Upload Hexmap</summary>
+                            <label for="upload-hexmap-button">Upload Hexmap</label>
                             <input type="file" id="upload-hexmap-button" accept=".json,application/json">
-                        </details>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="edit-mode-toggle"/>
+                        <label for="edit-mode-toggle">Edit Mode</label>
+                    </li>
+                    <li style="display:none;">
+                        <input type="checkbox" id="player-view-toggle"/>
+                        <label for="player-view-toggle">Player View</label>
                     </li>
                 </ul>
             </div>
@@ -55,11 +63,11 @@
                         <label for="generate-columns">
                             Columns
                         </label>
-                        <input type="number" id="generate-columns" value="12" min="0" max="50">
+                        <input type="number" id="generate-columns" value="12" min="1" max="50">
                         <label for="generate-rows">
                             Rows
                         </label>
-                        <input type="number" id="generate-rows" value="8" min="0" max="50" >
+                        <input type="number" id="generate-rows" value="8" min="1" max="50" >
                         <label for="generate-scale">
                             Scale
                         </label>

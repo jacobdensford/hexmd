@@ -233,10 +233,32 @@ footer svg {
     text-decoration: underline;
 }
 
+/* ====== Editing ====== */
+
+.edit-button {
+    position: absolute;
+    display: none;
+}
+
+#hexmap-header.editable .edit-button {
+    display: block;
+    right: 1rem;
+    bottom: -3rem;
+}
+
+.hex-info.editable .edit-button,
+#hexmap-info.editable .edit-button {
+    display: block;
+    right: 1rem;
+    bottom: 1rem;
+}
+
+
 
 /* ====== Generator Form ====== */
 
-#hexmap-form {
+#hexmap-form,
+#edit-dialog form {
     display: grid;
     max-width: 40ch;
     grid-template-columns: 1fr 2fr;
@@ -244,11 +266,13 @@ footer svg {
     justify-items: stretch;
 }
 
-#hexmap-form label {
+#hexmap-form label,
+#edit-dialog label {
     text-align: right;
 }
 
-#generate-submit {
+#generate-submit,
+#submit-edits-button {
     grid-column-start: 1;
     grid-column-end: 3;
     max-width: 10ch;
@@ -510,6 +534,7 @@ footer svg {
     margin: 0 auto;
     padding: 1rem;
     max-width: 80ch;
+    position: relative;
 }
 
 .hex-info {
@@ -520,6 +545,7 @@ footer svg {
     display: grid;
     grid-template-columns: 1fr 4fr;
     gap: 1rem;
+    position: relative;
 }
 
 .hex-info:first-child {

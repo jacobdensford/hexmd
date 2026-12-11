@@ -5,7 +5,30 @@ import { hexmapGenerator } from './generator.js';
 import terrainTypes from '../data/terrain.json' with {type: 'json'};
 import hexmapToHexmap from './hexmapToHexmap.js';
 import outdoorSurvival from '../data/outdoor-survival.json' with {type: 'json'};
+import { editMode, submitEdit } from './editMode.js';
 
+const menu = document.getElementById("menu");
+const menuButton = document.getElementById("menu-button");
+const menuContents = document.getElementById("menu-contents");
+const newHexmapButton = document.getElementById("new-hexmap");
+const downloadHexmapButton = document.getElementById("download-hexmap");
+const uploadHexmapButton = document.getElementById("upload-hexmap-button");
+const editModeToggle = document.getElementById("edit-mode-toggle");
+const editDialog = document.getElementById("edit-dialog");
+
+let editModeActive;
+function isEditModeActive() {
+    if (localStorage.getItem("editModeActive") 
+        && localStorage.getItem("editModeActive") === "true") {
+        editModeToggle.checked = true;
+        editModeActive = true;
+        toggleEditMode(editModeActive);
+    } else {
+        editModeActive = false;
+        toggleEditMode(editModeActive);
+    }
+}
+isEditModeActive();
 
 let localHexmap = {};
 if (localStorage.getItem("hexmap")) {
@@ -13,6 +36,7 @@ if (localStorage.getItem("hexmap")) {
         JSON.parse(localStorage.getItem("hexmap"))
     );
     placeHexmap(localHexmap);
+    isEditModeActive();
 }
 
 function placeHexmap(hexmap) {
@@ -22,8 +46,9 @@ function placeHexmap(hexmap) {
     const r = document.querySelector(':root');
     oldHexmapHeader.parentNode.replaceChild(newHexmapHeader, oldHexmapHeader);
     oldHexesInfo.parentNode.replaceChild(newHexesInfo, oldHexesInfo);
-    r.style.setProperty(cssProperty[0], cssProperty[1]);
+    r.style.setProperty(cssProperty[0], cssProperty[1]);//TKTK Is this doing anything? Need to fix hex size
     document.title = hexmapTitle;
+    isEditModeActive();
 }
 
 // Hexmap generator
@@ -45,13 +70,6 @@ if (hexmapForm) {
 }
 
 // Manage menu
-const menu = document.getElementById("menu");
-const menuButton = document.getElementById("menu-button");
-const menuContents = document.getElementById("menu-contents");
-const newHexmapButton = document.getElementById("new-hexmap");
-const downloadHexmapButton = document.getElementById("download-hexmap");
-const uploadHexmapButton = document.getElementById("upload-hexmap-button");
-
 function downloadHexmap() {
     const json = JSON.stringify(localHexmap, null, 2);
     const blob = new Blob([json], {
@@ -86,6 +104,26 @@ function uploadHexmap(event) {
     reader.readAsText(file);
 }
 
+function toggleEditMode(buttonStatus) {
+    const editableHeader = document.getElementById('hexmap-header');
+    const editableInfos = document.getElementById('hexes-info');
+    if (buttonStatus) {
+        editableHeader.classList.add('editable');
+        localStorage.setItem("editModeActive", "true");
+        editModeToggle.checked = true;
+        for (const child of editableInfos.children) {
+            child.classList.add('editable');
+        }
+    } else {
+        editableHeader.classList.remove('editable');
+        localStorage.setItem("editModeActive", "false");
+        editModeToggle.checked = false;
+        for (const child of editableInfos.children) {
+            child.classList.remove('editable');
+        }
+    }
+}
+
 menuButton.addEventListener("click", () => {
     menu.classList.toggle("visible");
     menuButton.classList.toggle("visible");
@@ -106,6 +144,9 @@ uploadHexmapButton.addEventListener("change", (event) => {
     menuButton.classList.toggle("visible");
     menuContents.classList.toggle("visible");
 });
+editModeToggle.addEventListener("change", (event) => {
+    toggleEditMode(event.target.checked);
+});
 
 // Set active hex info for highlighting and such
 let activeHex;
@@ -116,6 +157,24 @@ window.addEventListener('hashchange', () => {
     activeHex = document.querySelector(location.hash);
     if (activeHex) {
         activeHex.classList.add("active");
+    }
+});
+
+// Edit mode
+let editForm;
+document.addEventListener("click", (event) => {
+    if (event.target.classList.contains("edit-button")) {
+        const parentElement = event.target.parentNode;
+        editDialog.replaceChildren(editMode(parentElement, localHexmap));
+        editDialog.showModal();
+        editForm = document.getElementById("edit-form");
+    editForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitEdit(event.target, localHexmap);
+        placeHexmap(localHexmap);
+        localStorage.setItem("hexmap", JSON.stringify(localHexmap.getHexmapObj()));
+        editDialog.close();
+    });
     }
 });
 

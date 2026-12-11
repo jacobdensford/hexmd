@@ -4,7 +4,7 @@ export default function hexmapToHexmap(hexmapJson) {
     let name = "";
     let description = "";
     let scale = "";
-    const details = [];
+    let details = "";
     const hexes = [];
     const routes = [];
     const waterways = [];
@@ -21,9 +21,7 @@ export default function hexmapToHexmap(hexmapJson) {
         scale = hexmapJson.scale;
     }
     if (hexmapJson.details) {
-        for (const detail of hexmapJson.details) {
-            details.push(detail);
-        }
+        details = hexmapJson.details;
     }
     if (hexmapJson.hexes) {
         for (const hex of hexmapJson.hexes) {
