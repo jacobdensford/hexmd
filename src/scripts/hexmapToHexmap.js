@@ -25,15 +25,21 @@ export default function hexmapToHexmap(hexmapJson) {
     }
     if (hexmapJson.hexes) {
         for (const hex of hexmapJson.hexes) {
-            if (hex.number[0] > longestColumn) {
-                longestColumn = hex.number[0];
+            if (+hex.number[0] > longestColumn) {
+                longestColumn = +hex.number[0];
             }
-            if (hex.number[1] > longestRow) {
-                longestRow = hex.number[1];
+            if (+hex.number[1] > longestRow) {
+                longestRow = +hex.number[1];
             }
             const currentHex = [
-                hex.number, hex.name, hex.description, hex.terrain
+                [+hex.number[0], +hex.number[1]], 
+                hex.name, hex.description, hex.terrain
             ];
+            if (hex.details) {
+                currentHex.push(hex.details);
+            } else {
+                currentHex.push("");
+            }
             if (hex.contents) {
                 currentHex.push(hex.contents);
             } else {

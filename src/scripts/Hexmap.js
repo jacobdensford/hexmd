@@ -72,6 +72,12 @@ class Hexmap {
             this.hexes = this.hexes.filter((hex) => {
                 return hex.getHexRow() <= rows;
             }); 
+        } else if (rows > this.rows) {
+            for (let i = 1; i <= +this.columns; i++) {
+                for (let n = this.rows + 1; n <= rows; n++) {
+                   this.hexes.push(new Hex([i,n]));
+                }
+            }
         }
         this.rows = rows;
     }
@@ -90,7 +96,7 @@ class Hexmap {
             description: this.description,
             scale: this.scale,
             details: this.details,
-            hexes: this.hexes,
+            hexes: this.hexes.map((hex) => hex.getHexObj()),
             routes: this.routes,
             waterways: this.waterways,
             hazards: this.hazards,
@@ -216,6 +222,18 @@ class Hex {
     getHexRow() {
         return +this.number[1];
     }
+
+    getHexObj() {
+        return {
+            number: this.number,
+            name: this.name,
+            description: this.description,
+            terrain: this.terrain,
+            details: this.details,
+            contents: this.contents,
+            pois: this.pios,
+        };
+    }
     
     setName(name) {
         this.name = name;
@@ -229,16 +247,20 @@ class Hex {
         this.terrain = terrain;
     }
 
+    setDetails(details) {
+        this.details = details;
+    }
+
     setContents(contentsArr) {
         this.contents = contentsArr;
     }
 
-    addContent(content) {
-        this.contents.push(content);
-    }
-
     setPois(poisArr) {
         this.pois = poisArr;
+    }
+
+    addContent(content) {
+        this.contents.push(content);
     }
 
     addPoi(poi) {

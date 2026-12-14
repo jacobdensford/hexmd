@@ -1,10 +1,8 @@
 import { hexmapHtml } from './hexmapHtml.js';
-import hexflowerHtml from './hexflowerHtml.js';
 import hexmapJson from '../data/hexmap.json' with {type: 'json'};
 import { hexmapGenerator } from './generator.js';
 import terrainTypes from '../data/terrain.json' with {type: 'json'};
 import hexmapToHexmap from './hexmapToHexmap.js';
-import outdoorSurvival from '../data/outdoor-survival.json' with {type: 'json'};
 import { editMode, submitEdit } from './editMode.js';
 
 const menu = document.getElementById("menu");
@@ -16,6 +14,7 @@ const uploadHexmapButton = document.getElementById("upload-hexmap-button");
 const editModeToggle = document.getElementById("edit-mode-toggle");
 const editDialog = document.getElementById("edit-dialog");
 
+// Setup
 let editModeActive;
 function isEditModeActive() {
     if (localStorage.getItem("editModeActive") 
@@ -31,13 +30,16 @@ function isEditModeActive() {
 isEditModeActive();
 
 let localHexmap = {};
-if (localStorage.getItem("hexmap")) {
-    localHexmap = hexmapToHexmap(
-        JSON.parse(localStorage.getItem("hexmap"))
-    );
-    placeHexmap(localHexmap);
-    isEditModeActive();
+function getLocalHexmap() {
+    if (localStorage.getItem("hexmap")) {
+        localHexmap = hexmapToHexmap(
+            JSON.parse(localStorage.getItem("hexmap"))
+        );
+        placeHexmap(localHexmap);
+        isEditModeActive();
+    }
 }
+getLocalHexmap();
 
 function placeHexmap(hexmap) {
     const [newHexmapHeader, newHexesInfo, hexmapTitle, cssProperty] = hexmapHtml(hexmap);
