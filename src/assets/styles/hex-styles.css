@@ -76,6 +76,10 @@ blockquote {
     padding-left: 1.4rem;
 }
 
+dialog {
+    width: min(100vw, 80ch);
+}
+
 /* ====== Page Layout ====== */
 
 body {
@@ -253,15 +257,13 @@ footer svg {
     bottom: 1rem;
 }
 
-
-
 /* ====== Generator Form ====== */
 
 #hexmap-form,
 #edit-dialog form {
     display: grid;
-    max-width: 40ch;
-    grid-template-columns: 1fr 2fr;
+    max-width: 80ch;
+    grid-template-columns: 1fr 6fr;
     gap: 1rem;
     justify-items: stretch;
 }

@@ -1,3 +1,4 @@
+import { marked } from 'marked';
 import hexflowerHtml from './hexflowerHtml.js';
 
 function hexmapHtml(hexmapObj) {
@@ -171,7 +172,7 @@ function hexmapInfoHtml(hexmapObj) {
     editButton.classList.add("edit-button");
     editButton.innerText = "Edit";
     hexmapDetails.id = "hexmap-info";
-    hexmapDetails.innerText = hexmapObj.details;
+    hexmapDetails.innerHTML = marked.parse(hexmapObj.details);
     hexmapDetails.append(editButton);
     return hexmapDetails;
 }
@@ -206,7 +207,7 @@ function hexInfoHtml(hex, hexmapObj) {
     contents.classList.add("hex-contents");
     headerText.innerText = hex.name ? hex.name : hex.number;
     terrain.innerText = hex.terrain;
-    description.innerText = hex.description;
+    description.innerHTML = marked.parse(hex.description);
     headerLink.appendChild(headerText);
     headerDiv.appendChild(headerLink);
     headerDiv.appendChild(terrain);
@@ -217,7 +218,7 @@ function hexInfoHtml(hex, hexmapObj) {
         infoDiv.appendChild(description);
     }
     if (hex.details && hex.details !== "") {
-        hexDetails.innerText = hex.getHexDetails();
+        hexDetails.innerHTML = marked.parse(hex.getHexDetails());
         infoDiv.appendChild(hexDetails);
     }
     if (hex.contents) {

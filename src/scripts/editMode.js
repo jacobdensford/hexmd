@@ -42,7 +42,7 @@ function editHexmapHeaderHtml(element, hexmap) {
     descLabel.htmlFor = "desc-input";
     descLabel.innerText = "Description";
     descInput.id = "desc-input";
-    descInput.innerText = desc;
+    descInput.value = desc;
     columnsLabel.htmlFor = "columns-input";
     columnsLabel.innerText = "Columns";
     columnsInput.id = "columns-input";
@@ -83,7 +83,7 @@ function editHexmapInfoHtml(element, hexmap) {
 
     const form = document.createElement('form');
     const detailsLabel = document.createElement('label');
-    const detailsInput = document.createElement('textarea');
+    const detailsInput = document.createElement('textarea')
     const submitButton = document.createElement('input');
     
     form.id = "edit-form";
@@ -91,7 +91,8 @@ function editHexmapInfoHtml(element, hexmap) {
     detailsLabel.htmlFor = "details-input";
     detailsLabel.innerText = "Details";
     detailsInput.id = "details-input";
-    detailsInput.innerText = details;
+    detailsInput.value = details;
+    detailsInput.rows = '20';
     submitButton.id = "submit-edits-button";
     submitButton.type = "submit";
     submitButton.value = "Update";
@@ -144,11 +145,13 @@ function editHexInfoHtml(element, hexmap) {
     descriptionLabel.htmlFor = "description-input";
     descriptionLabel.innerText = "Description";
     descriptionInput.id = "description-input";
-    descriptionInput.innerText = description;
+    descriptionInput.value = description;
+    descriptionInput.rows = "10";
     detailsLabel.htmlFor = "details-input";
     detailsLabel.innerText = "Details";
     detailsInput.id = "details-input";
-    detailsInput.innerText = details;
+    detailsInput.value = details;
+    detailsInput.rows = "20";
     submitButton.id = "submit-edits-button";
     submitButton.type = "submit";
     submitButton.value = "Update";
@@ -188,7 +191,6 @@ function editHexmapDetails(element, hexmap) {
 }
 
 function editHex(element, hexmap) {
-    console.log(element.classList);
     const hex = hexmap.getHex([
         +element.classList[1].split('-')[0],
         +element.classList[1].split('-')[1]
