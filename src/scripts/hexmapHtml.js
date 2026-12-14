@@ -117,11 +117,15 @@ function hexHtml(hexObj, flower = false) {
     hex.classList.add("hex", hexObj.terrain ? hexObj.terrain : "void");
     const hexLabel = document.createElement("div");
     hexLabel.classList.add("hex-label");
-    if (hexObj.name && hexObj.name !== "void") {
-            hexLabel.innerText = hexObj.name;
-            hexLabel.classList.add("hex-name");
-            hex.href = `#hex-info-${hexObj.number[0]}-${hexObj.number[1]}`;
-    } else if (hexObj.number && hexObj.name !== "void") {
+    //if (hexObj.name && hexObj.name !== "void") {
+    //        hexLabel.innerText = hexObj.name;
+    //        hexLabel.classList.add("hex-name");
+    //        hex.href = `#hex-info-${hexObj.number[0]}-${hexObj.number[1]}`;
+    //} else if (hexObj.number && hexObj.name !== "void") {
+    //    hexLabel.innerText = hexObj.number;
+    //    hex.href = `#hex-info-${hexObj.number[0]}-${hexObj.number[1]}`;
+    //}
+    if (hexObj.getHexTerrain() !== "void") {
         hexLabel.innerText = hexObj.number;
         hex.href = `#hex-info-${hexObj.number[0]}-${hexObj.number[1]}`;
     }
@@ -173,7 +177,7 @@ function hexmapInfoHtml(hexmapObj) {
 }
 
 function hexInfoHtml(hex, hexmapObj) {
-    if (hex.name === " " || (!hex.terrain || hex.terrain.length === 0 || hex.terrain === " ")) {
+    if (hex.name === " " || (!hex.terrain || hex.terrain.length === 0 || hex.terrain === " " || hex.terrain === "void")) {
         return null;
     }
     const hexInfo = document.createElement("section");
@@ -213,7 +217,8 @@ function hexInfoHtml(hex, hexmapObj) {
         infoDiv.appendChild(description);
     }
     if (hex.details && hex.details !== "") {
-        hexInfo.appendChild(hexDetails);
+        hexDetails.innerText = hex.getHexDetails();
+        infoDiv.appendChild(hexDetails);
     }
     if (hex.contents) {
         for (const content of hex.contents) {

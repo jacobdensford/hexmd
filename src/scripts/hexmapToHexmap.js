@@ -6,6 +6,7 @@ export default function hexmapToHexmap(hexmapJson) {
     let scale = "";
     let details = "";
     const hexes = [];
+    const terrain = [];
     const routes = [];
     const waterways = [];
     const hazards = [];
@@ -53,6 +54,11 @@ export default function hexmapToHexmap(hexmapJson) {
             hexes.push(new Hex(...currentHex));
         }
     }
+    if (hexmapJson.terrain) {
+        for (const each of hexmapJson.terrain) {
+            terrain.push(each);
+        }
+    }
     if (hexmapJson.routes) {
         for (const route of hexmapJson.routes) {
             routes.push(route);
@@ -70,7 +76,8 @@ export default function hexmapToHexmap(hexmapJson) {
     }
     const newHexmap = [
         name, description, scale, details,
-        hexes, routes, waterways, hazards,
+        hexes, terrain, routes, waterways, 
+        hazards,
     ];
     return new Hexmap(longestColumn, longestRow, ...newHexmap);
 }

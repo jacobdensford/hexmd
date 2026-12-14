@@ -1,8 +1,8 @@
 class Hexmap {
     constructor(
         columns = 0, rows = 0, name = "", description = "",
-        scale = "", details = "<p>Hexmap details.</p> ", hexes = [],
-        routes = [], waterways = [], hazards = []
+        scale = "", details = "", hexes = [], 
+        terrain = [], routes = [], waterways = [], hazards = []
     ) {
         this.columns = +columns;
         this.rows = +rows;
@@ -11,6 +11,7 @@ class Hexmap {
         this.scale = scale;
         this.details = details;
         this.hexes = hexes.sort((a, b) => a[1] - b[1]).sort((a, b) => a[0] - b[0]);
+        this.terrain = terrain;
         this.routes = routes;
         this.waterways = waterways;
         this.hazards = hazards;
@@ -42,6 +43,10 @@ class Hexmap {
 
     getHexes() {
         return this.hexes;
+    }
+
+    getTerrain() {
+        return this.terrain;
     }
 
     setName(name) {
@@ -90,6 +95,10 @@ class Hexmap {
         this.details = details;
     }
 
+    setTerrain(terrainArr) {
+        this.terrain = terrainArr;
+    }
+
     getHexmapObj() {
         return {
             name: this.name,
@@ -97,6 +106,7 @@ class Hexmap {
             scale: this.scale,
             details: this.details,
             hexes: this.hexes.map((hex) => hex.getHexObj()),
+            terrain: this.terrain,
             routes: this.routes,
             waterways: this.waterways,
             hazards: this.hazards,
@@ -221,6 +231,22 @@ class Hex {
 
     getHexRow() {
         return +this.number[1];
+    }
+
+    getHexName() {
+        return this.name;
+    }
+
+    getHexDesc() {
+        return this.description;
+    }
+
+    getHexTerrain() {
+        return this.terrain;
+    }
+
+    getHexDetails() {
+        return this.details;
     }
 
     getHexObj() {

@@ -14,7 +14,7 @@ const uploadHexmapButton = document.getElementById("upload-hexmap-button");
 const editModeToggle = document.getElementById("edit-mode-toggle");
 const editDialog = document.getElementById("edit-dialog");
 
-// Setup
+// ====== Setup ====== //
 let editModeActive;
 function isEditModeActive() {
     if (localStorage.getItem("editModeActive") 
@@ -29,7 +29,7 @@ function isEditModeActive() {
 }
 isEditModeActive();
 
-let localHexmap = {};
+let localHexmap = {}; // should be a hexmap object of class Hexmap
 function getLocalHexmap() {
     if (localStorage.getItem("hexmap")) {
         localHexmap = hexmapToHexmap(
@@ -53,7 +53,7 @@ function placeHexmap(hexmap) {
     isEditModeActive();
 }
 
-// Hexmap generator
+// ====== Hexmap generator ====== //
 const hexmapForm = document.getElementById("hexmap-form");
 if (hexmapForm) {
     hexmapForm.addEventListener("submit", (event) => {
@@ -71,7 +71,7 @@ if (hexmapForm) {
     });
 }
 
-// Manage menu
+// ====== Manage menu ====== //
 function downloadHexmap() {
     const json = JSON.stringify(localHexmap, null, 2);
     const blob = new Blob([json], {
@@ -170,13 +170,13 @@ document.addEventListener("click", (event) => {
         editDialog.replaceChildren(editMode(parentElement, localHexmap));
         editDialog.showModal();
         editForm = document.getElementById("edit-form");
-    editForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        submitEdit(event.target, localHexmap);
-        placeHexmap(localHexmap);
-        localStorage.setItem("hexmap", JSON.stringify(localHexmap.getHexmapObj()));
-        editDialog.close();
-    });
+        editForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            submitEdit(event.target, localHexmap);
+            placeHexmap(localHexmap);
+            localStorage.setItem("hexmap", JSON.stringify(localHexmap.getHexmapObj()));
+            editDialog.close();
+        });
     }
 });
 

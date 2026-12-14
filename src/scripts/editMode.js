@@ -7,11 +7,7 @@ function editMode(element, hexmap) {
         }
     } 
     if (element.classList.contains("hex-info")) {
-        const hex = hexmap.getHex([
-            +element.id.split('-')[2],
-            +element.id.split('-')[3]
-        ]);
-        return editHexInfoHtml(element, hex);
+        return editHexInfoHtml(element, hexmap);
     }
     return null;
 }
@@ -93,7 +89,7 @@ function editHexmapInfoHtml(element, hexmap) {
     form.id = "edit-form";
     form.classList.add("edit-hexmap-details-form");
     detailsLabel.htmlFor = "details-input";
-    detailsLabel.innerText = "Hexmap Details";
+    detailsLabel.innerText = "Details";
     detailsInput.id = "details-input";
     detailsInput.innerText = details;
     submitButton.id = "submit-edits-button";
@@ -105,8 +101,67 @@ function editHexmapInfoHtml(element, hexmap) {
     return form;
 }
 
-function editHexInfoHtml() {
+function editHexInfoHtml(element, hexmap) {
+    const hex = hexmap.getHex([
+        +element.id.split('-')[2],
+        +element.id.split('-')[3]
+    ]);
+    const name = hex.getHexName();
+    const description = hex.getHexDesc();
+    const terrain = hex.getHexTerrain();
+    const details = hex.getHexDetails();
 
+    const form = document.createElement('form');
+    const nameLabel = document.createElement('label');
+    const nameInput = document.createElement('input');
+    const terrainLabel = document.createElement('label');
+    const terrainInput = document.createElement('select');
+    const descriptionLabel = document.createElement('label');
+    const descriptionInput = document.createElement('textarea');
+    const detailsLabel = document.createElement('label');
+    const detailsInput = document.createElement('textarea');
+    const submitButton = document.createElement('input');
+
+    form.id = "edit-form";
+    form.classList.add("edit-hex-form");
+    form.classList.add(`${hex.getHexColumn()}-${hex.getHexRow()}`);
+    nameLabel.htmlFor = "name-input";
+    nameLabel.innerText = "Name";
+    nameInput.id = "name-input";
+    nameInput.type = "text";
+    nameInput.value = name;
+    terrainLabel.htmlFor = "terrain-input";
+    terrainLabel.innerText = "Terrain";
+    for (const terrain of hexmap.getTerrain()) {
+        const terrainOption = document.createElement('option');
+        terrainOption.value = terrain;
+        terrainOption.innerText = terrain;
+        if (terrain === hex.getHexTerrain()) {
+            terrainOption.selected = "selected";
+        }
+        terrainInput.appendChild(terrainOption);
+    }
+    descriptionLabel.htmlFor = "description-input";
+    descriptionLabel.innerText = "Description";
+    descriptionInput.id = "description-input";
+    descriptionInput.innerText = description;
+    detailsLabel.htmlFor = "details-input";
+    detailsLabel.innerText = "Details";
+    detailsInput.id = "details-input";
+    detailsInput.innerText = details;
+    submitButton.id = "submit-edits-button";
+    submitButton.type = "submit";
+    submitButton.value = "Update";
+
+    form.append(
+        nameLabel, nameInput,
+        terrainLabel, terrainInput,
+        descriptionLabel, descriptionInput,
+        detailsLabel, detailsInput,
+        submitButton,
+    );
+
+    return form;
 }
 
 function submitEdit(element, hexmap) {
@@ -114,6 +169,8 @@ function submitEdit(element, hexmap) {
         return editHexmap(element, hexmap);
     } else if (element.classList.contains("edit-hexmap-details-form")) {
         return editHexmapDetails(element, hexmap);
+    } else if (element.classList.contains("edit-hex-form")) {
+        return editHex(element, hexmap);
     }
     return hexmap;
 }
@@ -128,6 +185,18 @@ function editHexmap(element, hexmap) {
 
 function editHexmapDetails(element, hexmap) {
     hexmap.setDetails(element[0].value);
+}
+
+function editHex(element, hexmap) {
+    console.log(element.classList);
+    const hex = hexmap.getHex([
+        +element.classList[1].split('-')[0],
+        +element.classList[1].split('-')[1]
+    ]);
+    hex.setName(element[0].value);
+    hex.setTerrain(element[1].value);
+    hex.setDescription(element[2].value);
+    hex.setDetails(element[3].value);
 }
 
 export { editMode, submitEdit };
