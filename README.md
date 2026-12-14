@@ -5,6 +5,7 @@ A hexcrawl dashboard for referees and players.
 ## Inspiration
 
 - [Text Mapper](https://src.alexschroeder.ch/text-mapper.git/) (and its fork [obsidian-text-mapper](https://github.com/modality/obsidian-text-mapper))
+- [Hex Describe](https://campaignwiki.org/hex-describe)
 - [The Kraal](https://save.vs.totalpartykill.ca/grab-bag/kraal/) (and other hex maps from Save vs Total Party Kill's [Grab Bag](https://save.vs.totalpartykill.ca/grab-bag/)
 - [Middle-Earth Hexcrawl Project](https://sites.google.com/view/middle-earth-hexcrawl-project/maps/the-shire)
 - [Just the Games](https://games.puzzledungeon.com/)
@@ -13,7 +14,15 @@ A hexcrawl dashboard for referees and players.
 - [Hexmap Library](https://open-innovations.github.io/oi.hexmap.js/)
 - [Numbered Works](https://numbered.works/)
 
-## Images
+## Hexcrawls to Try
+
+- [The Rankin Bass Hexmas Crawl](https://www.prismaticwasteland.com/blog/rankin-bass-hexcrawl)
+
+## Hexcrawl Rules and Generation
+
+- [Chain Stocking the Hex Map](https://www.prismaticwasteland.com/blog/chain-stocking-the-hex-map)
+
+## Image Credits
 
 - The Marsh, Anton Mauve. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-2523?utm_source=credit&utm_medium=referral)
 - Tavenraat Caught a Poacher, Johannes Tavenraat. Rijksmuseum, via [Arkivism](https://arkivism.com/work/rijks-SK-A-4962?utm_source=credit&utm_medium=referral)

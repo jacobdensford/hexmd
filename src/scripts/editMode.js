@@ -8,8 +8,8 @@ function editMode(element, hexmap) {
     } 
     if (element.classList.contains("hex-info")) {
         const hex = hexmap.getHex([
-            element.id.split('-')[2],
-            element.id.split('-')[3]
+            +element.id.split('-')[2],
+            +element.id.split('-')[3]
         ]);
         return editHexInfoHtml(element, hex);
     }
@@ -82,8 +82,27 @@ function editHexmapHeaderHtml(element, hexmap) {
     return form;
 }
 
-function editHexmapInfoHtml() {
+function editHexmapInfoHtml(element, hexmap) {
+    const details = hexmap.getDetails();
 
+    const form = document.createElement('form');
+    const detailsLabel = document.createElement('label');
+    const detailsInput = document.createElement('textarea');
+    const submitButton = document.createElement('input');
+    
+    form.id = "edit-form";
+    form.classList.add("edit-hexmap-details-form");
+    detailsLabel.htmlFor = "details-input";
+    detailsLabel.innerText = "Hexmap Details";
+    detailsInput.id = "details-input";
+    detailsInput.innerText = details;
+    submitButton.id = "submit-edits-button";
+    submitButton.type = "submit";
+    submitButton.value = "Update";
+
+    form.append(detailsLabel, detailsInput, submitButton)
+
+    return form;
 }
 
 function editHexInfoHtml() {
@@ -93,6 +112,8 @@ function editHexInfoHtml() {
 function submitEdit(element, hexmap) {
     if (element.classList.contains("edit-hexmap-form")) {
         return editHexmap(element, hexmap);
+    } else if (element.classList.contains("edit-hexmap-details-form")) {
+        return editHexmapDetails(element, hexmap);
     }
     return hexmap;
 }
@@ -103,6 +124,10 @@ function editHexmap(element, hexmap) {
     hexmap.setColumns(+element[2].value);
     hexmap.setRows(+element[3].value);
     hexmap.setScale(element[4].value);
+}
+
+function editHexmapDetails(element, hexmap) {
+    hexmap.setDetails(element[0].value);
 }
 
 export { editMode, submitEdit };

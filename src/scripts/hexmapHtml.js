@@ -7,12 +7,8 @@ function hexmapHtml(hexmapObj) {
     const editButton = document.createElement('button');
     editButton.classList.add("edit-button");
     editButton.innerText = "Edit";
-    hexes.sort((a, b) => {
-        return a.number[1] - b.number[1];
-    });
-    hexes.sort((a, b) => {
-        return a.number[0] - b.number[0];
-    });
+    hexes.sort((a, b) => a[1] - b[1]).sort((a, b) => a[0] - b[0]);
+
     const hexmapMap = hexmapMapHtml(hexes);
     const longest = hexmapSize(hexes);
     const cssProperty = ['--hex-size', `min(${100 / longest[0]}vw, 160px)`];
@@ -167,8 +163,12 @@ function hexesInfoHtml(hexesArr, hexmapObj) {
 
 function hexmapInfoHtml(hexmapObj) {
     const hexmapDetails = document.createElement("section");
+    const editButton = document.createElement('button');
+    editButton.classList.add("edit-button");
+    editButton.innerText = "Edit";
     hexmapDetails.id = "hexmap-info";
     hexmapDetails.innerText = hexmapObj.details;
+    hexmapDetails.append(editButton);
     return hexmapDetails;
 }
 

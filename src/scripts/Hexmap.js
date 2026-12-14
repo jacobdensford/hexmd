@@ -1,7 +1,7 @@
 class Hexmap {
     constructor(
         columns = 0, rows = 0, name = "", description = "",
-        scale = "", details = "", hexes = [],
+        scale = "", details = "<p>Hexmap details.</p> ", hexes = [],
         routes = [], waterways = [], hazards = []
     ) {
         this.columns = +columns;
@@ -34,6 +34,10 @@ class Hexmap {
 
     getScale() {
         return this.scale;
+    }
+
+    getDetails() {
+        return this.details;
     }
 
     getHexes() {
@@ -82,12 +86,8 @@ class Hexmap {
         this.rows = rows;
     }
 
-    setDetails(detailsArr) {
-        this.details = detailsArr;
-    }
-
-    addDetail(detail) {
-        this.details.push(detail);
+    setDetails(details) {
+        this.details = details;
     }
 
     getHexmapObj() {
